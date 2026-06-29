@@ -64,8 +64,8 @@ a{color:inherit;text-decoration:none;}
 .menubar-inner{max-width:1080px;margin:0 auto;padding:0 24px;height:48px;display:flex;align-items:center;justify-content:space-between;}
 .mb-left{display:flex;align-items:center;gap:22px;}
 .mb-brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;letter-spacing:-0.01em;}
-.mb-mark{width:20px;height:20px;border-radius:6px;background:linear-gradient(150deg,#1d9c61,#0f6f47);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35);}
-.mb-mark svg{width:13px;height:13px;}
+.mb-mark{width:24px;height:24px;border-radius:7px;background:linear-gradient(155deg,#23a869,#0f6f47);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),0 2px 5px -2px rgba(15,111,71,0.5);}
+.mb-mark svg{width:14px;height:14px;}
 .mb-menu{display:flex;gap:2px;}
 .mb-menu a{font-size:13.5px;font-weight:500;color:var(--ink-soft);padding:6px 11px;border-radius:7px;transition:.16s;}
 .mb-menu a:hover{color:var(--ink);background:rgba(20,40,45,0.06);}
@@ -90,15 +90,14 @@ a{color:inherit;text-decoration:none;}
 .win-body{padding:26px;}
 
 /* ---------- hero ---------- */
-.hero{padding:104px 0 64px;}
-.hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center;}
-.hero h1{font-family:var(--display);font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.04;letter-spacing:-0.03em;}
+.hero{padding:108px 0 72px;}
+.hero-center{max-width:740px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;}
+.hero h1{font-family:var(--display);font-size:clamp(36px,5.2vw,56px);font-weight:800;line-height:1.05;letter-spacing:-0.033em;text-wrap:balance;max-width:16ch;}
 .hero h1 em{font-style:normal;color:var(--accent);}
-.hero .lede{font-size:17.5px;color:var(--ink-soft);margin-top:22px;max-width:520px;}
-.hero .lede b{color:var(--ink);font-weight:600;}
-.hero-btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;}
-.hero-trust{margin-top:26px;font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);letter-spacing:0.01em;}
+.hero-btns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;justify-content:center;}
+.hero-trust{margin-top:24px;font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);letter-spacing:0.01em;}
 .hero-trust b{color:var(--ink-soft);font-weight:600;}
+.hero-center .mail{width:100%;max-width:600px;margin-top:52px;text-align:left;}
 
 /* mail window */
 .mail .win-body{padding:0;}
@@ -333,7 +332,7 @@ input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;b
   <div class="menubar-inner">
     <div class="mb-left">
       <a href="#home" class="mb-brand">
-        <span class="mb-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 L9 8 L13 15 L16 10 L21 20 Z"/></svg></span>
+        <span class="mb-mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13.4 5.6a1 1 0 0 0-1.7 0L8.9 10.4 7.7 8.7a1 1 0 0 0-1.65.05L2.2 14.9A1 1 0 0 0 3 16.5h18a1 1 0 0 0 .84-1.54L13.4 5.6Z"/></svg></span>
         OutboundApex
       </a>
       <div class="mb-menu">
@@ -361,16 +360,13 @@ input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;b
 
 <!-- HERO -->
 <section class="hero" id="home"><div class="container">
-  <div class="hero-grid">
-    <div>
-      <h1>I put qualified meetings on your calendar. You only pay for the ones that <em>show up.</em></h1>
-      <p class="lede">A performance-based SDR, delivered as a service for European B2B companies. <b>No agency layers, no juniors, no offshore team</b> - you work directly with me. And if I don't book a meeting in your first 30 days, you don't pay anything.</p>
-      <div class="hero-btns">
-        <a href="#call" class="btn btn-primary">Book a call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-        <a href="#results" class="btn btn-glass">See the results</a>
-      </div>
-      <p class="hero-trust"><b>750+</b> meetings booked · <b>8+</b> B2B verticals · enterprise &amp; SMB</p>
+  <div class="hero-center">
+    <h1>I put qualified meetings on your calendar. You only pay for the ones that <em>show up.</em></h1>
+    <div class="hero-btns">
+      <a href="#call" class="btn btn-primary">Book a call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="#results" class="btn btn-glass">See the results</a>
     </div>
+    <p class="hero-trust"><b>750+</b> meetings booked · <b>8+</b> B2B verticals · enterprise &amp; SMB</p>
     <div class="win mail">
       <div class="win-bar"><span class="lights"><i></i><i></i><i></i></span><span class="win-title">New Message</span></div>
       <div class="mail-head">
