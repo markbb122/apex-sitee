@@ -1,816 +1,584 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OutboundApex - Performance-Based SDR for B2B</title>
-<link rel="icon" href="https://framerusercontent.com/images/BzvwW14dkfoh0MGv9qq52sYv9s.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apex | AI-researched cold email that books qualified sales meetings</title>
+<meta name="description" content="We send 1,000+ AI-researched cold emails a day to your buyers and book the interested ones onto your calendar. You pay a monthly fee plus a fee for each qualified meeting that shows up.">
+<link rel="canonical" href="https://www.outboundapex.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.outboundapex.com/">
+<meta property="og:title" content="Apex | AI-researched cold email that books qualified sales meetings">
+<meta property="og:description" content="We send 1,000+ AI-researched cold emails a day to your buyers and book the interested ones onto your calendar. You pay a monthly fee plus a fee for each qualified meeting that shows up.">
+<meta property="og:image" content="https://www.outboundapex.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{
-  --ink:#16242a;
-  --ink-soft:#54666c;
-  --ink-faint:#8aa0a4;
-  --accent:#16915a;
-  --accent-deep:#0f7548;
-  --panel:#15242a;
-  --glass:rgba(255,255,255,0.66);
-  --glass-strong:rgba(255,255,255,0.82);
-  --hairline:rgba(20,40,45,0.10);
-  --hairline-soft:rgba(20,40,45,0.06);
-  --shadow:0 24px 60px -24px rgba(18,40,46,0.40);
-  --shadow-sm:0 8px 24px -12px rgba(18,40,46,0.28);
-  --radius-win:14px;
-  --radius-card:22px;
-  --display:'Inter Tight',-apple-system,BlinkMacSystemFont,'SF Pro Display',sans-serif;
-  --body:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;
-  --mono:ui-monospace,'SF Mono','JetBrains Mono',Menlo,monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0;}
-html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
-body{
-  font-family:var(--body);color:var(--ink);line-height:1.6;
-  background:
-    radial-gradient(120% 80% at 12% -5%, #d6e7e0 0%, rgba(214,231,224,0) 55%),
-    radial-gradient(120% 90% at 92% 0%, #e9e6d4 0%, rgba(233,230,212,0) 48%),
-    radial-gradient(160% 120% at 70% 110%, #d9e8ea 0%, rgba(217,232,234,0) 60%),
-    linear-gradient(180deg,#eef3f2 0%,#e6edec 100%);
-  background-attachment:fixed;min-height:100vh;
-}
-img{max-width:100%;display:block;}
-a{color:inherit;text-decoration:none;}
-:focus-visible{outline:3px solid rgba(22,145,90,0.45);outline-offset:2px;border-radius:6px;}
-.container{max-width:1080px;margin:0 auto;padding:0 32px;}
-.section{padding:76px 0;}
-.eyebrow{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.04em;color:var(--accent);text-transform:uppercase;margin-bottom:14px;}
-.section-head{margin-bottom:40px;max-width:640px;}
-.section-head h2{font-family:var(--display);font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-0.02em;line-height:1.1;}
-.section-head p{font-size:16px;color:var(--ink-soft);margin-top:14px;max-width:520px;}
-
-/* ---------- buttons ---------- */
-.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--body);font-size:14.5px;font-weight:600;padding:11px 20px;border-radius:11px;cursor:pointer;border:none;transition:transform .18s cubic-bezier(.2,.8,.3,1.2),background .18s,box-shadow .18s;}
-.btn svg{width:16px;height:16px;}
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 16px -6px rgba(15,117,72,0.6),inset 0 1px 0 rgba(255,255,255,0.25);}
-.btn-primary:hover{background:var(--accent-deep);transform:translateY(-1px);}
-.btn-glass{background:var(--glass-strong);color:var(--ink);border:1px solid var(--hairline);backdrop-filter:blur(20px);box-shadow:var(--shadow-sm);}
-.btn-glass:hover{transform:translateY(-1px);background:#fff;}
-.btn-dark{background:var(--panel);color:#fff;box-shadow:var(--shadow-sm);}
-.btn-dark:hover{background:#1e333a;transform:translateY(-1px);}
-
-/* ---------- menu bar ---------- */
-.menubar{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(244,248,247,0.72);backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px);border-bottom:1px solid var(--hairline);}
-.menubar-inner{max-width:1080px;margin:0 auto;padding:0 24px;height:48px;display:flex;align-items:center;justify-content:space-between;}
-.mb-left{display:flex;align-items:center;gap:22px;}
-.mb-brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;letter-spacing:-0.01em;}
-.mb-mark{width:24px;height:24px;border-radius:7px;background:linear-gradient(155deg,#23a869,#0f6f47);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),0 2px 5px -2px rgba(15,111,71,0.5);}
-.mb-mark svg{width:14px;height:14px;}
-.mb-menu{display:flex;gap:2px;}
-.mb-menu a{font-size:13.5px;font-weight:500;color:var(--ink-soft);padding:6px 11px;border-radius:7px;transition:.16s;}
-.mb-menu a:hover{color:var(--ink);background:rgba(20,40,45,0.06);}
-.mb-right{display:flex;align-items:center;gap:14px;}
-.mb-status{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;color:var(--ink-soft);}
-.dot{width:7px;height:7px;border-radius:50%;background:#28c840;box-shadow:0 0 0 3px rgba(40,200,64,0.18);}
-.mb-cta{padding:7px 15px;font-size:13px;border-radius:9px;}
-.hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;}
-.mobile-menu{display:none;position:fixed;top:48px;left:0;right:0;z-index:199;background:rgba(244,248,247,0.96);backdrop-filter:blur(24px);border-bottom:1px solid var(--hairline);padding:16px 24px 22px;flex-direction:column;gap:6px;}
-.mobile-menu a{font-size:15px;font-weight:500;color:var(--ink);padding:9px 4px;}
-.mobile-menu .btn{justify-content:center;margin-top:8px;}
-
-/* ---------- window component ---------- */
-.win{background:var(--glass-strong);border:1px solid var(--hairline);border-radius:var(--radius-win);box-shadow:var(--shadow);backdrop-filter:blur(20px);overflow:hidden;}
-.win-bar{height:38px;display:flex;align-items:center;gap:14px;padding:0 14px;background:rgba(255,255,255,0.55);border-bottom:1px solid var(--hairline-soft);}
-.lights{display:flex;gap:8px;}
-.lights i{width:12px;height:12px;border-radius:50%;display:block;}
-.lights i:nth-child(1){background:#ff5f57;}
-.lights i:nth-child(2){background:#febc2e;}
-.lights i:nth-child(3){background:#28c840;}
-.win-title{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);font-weight:500;}
-.win-body{padding:26px;}
-
-/* ---------- hero ---------- */
-.hero{padding:108px 0 72px;}
-.hero-center{max-width:740px;margin:0 auto;display:flex;flex-direction:column;align-items:center;text-align:center;}
-.hero h1{font-family:var(--display);font-size:clamp(36px,5.2vw,56px);font-weight:800;line-height:1.05;letter-spacing:-0.033em;text-wrap:balance;max-width:16ch;}
-.hero h1 em{font-style:normal;color:var(--accent);}
-.hero-btns{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;justify-content:center;}
-.hero-trust{margin-top:24px;font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);letter-spacing:0.01em;}
-.hero-trust b{color:var(--ink-soft);font-weight:600;}
-.hero-center .mail{width:100%;max-width:600px;margin-top:52px;text-align:left;}
-
-/* mail window */
-.mail .win-body{padding:0;}
-.mail-head{padding:18px 22px 14px;border-bottom:1px solid var(--hairline-soft);}
-.mail-row{display:flex;gap:10px;font-size:13.5px;padding:3px 0;}
-.mail-row .k{font-family:var(--mono);color:var(--ink-faint);width:54px;flex-shrink:0;font-size:12.5px;}
-.mail-row .v{color:var(--ink);font-weight:500;}
-.mail-subject{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:-0.01em;}
-.mail-body{padding:20px 22px 24px;}
-.mail-body p{font-size:14.5px;color:var(--ink);margin-bottom:13px;}
-.mail-body p:last-child{margin-bottom:0;}
-.hl{color:var(--accent);font-weight:600;}
-.mail-foot{padding:0 22px 20px;}
-.mail-sig{font-family:var(--mono);font-size:12px;color:var(--ink-faint);border-top:1px solid var(--hairline-soft);padding-top:14px;}
-
-/* ---------- logo strip ---------- */
-.trust{padding:34px 0;}
-.trust-strip{background:var(--glass);border:1px solid var(--hairline);border-radius:18px;padding:22px 0;box-shadow:var(--shadow-sm);backdrop-filter:blur(16px);overflow:hidden;}
-.trust-label{text-align:center;font-family:var(--mono);font-size:11.5px;letter-spacing:0.05em;color:var(--ink-faint);text-transform:uppercase;margin-bottom:18px;}
-.marquee{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
-.marquee-track{display:flex;align-items:center;gap:46px;width:max-content;animation:marquee 32s linear infinite;}
-.marquee:hover .marquee-track{animation-play-state:paused;}
-@keyframes marquee{to{transform:translateX(-50%);}}
-.marquee-track img{height:24px;object-fit:contain;filter:grayscale(1);opacity:.5;flex-shrink:0;transition:.3s;}
-.marquee-track img:hover{filter:grayscale(0);opacity:1;}
-.marquee-track img.sm{height:17px;}
-.marquee-track img.wl{filter:invert(1) grayscale(1);}
-
-/* ---------- results stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
-.stat{background:var(--glass-strong);border:1px solid var(--hairline);border-radius:var(--radius-card);padding:26px 24px;box-shadow:var(--shadow-sm);backdrop-filter:blur(16px);transition:transform .2s;}
-.stat:hover{transform:translateY(-3px);}
-.stat .num{font-family:var(--mono);font-size:38px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);line-height:1;}
-.stat .num span{color:var(--accent);}
-.stat .lbl{font-size:13.5px;color:var(--ink-soft);margin-top:10px;}
-
-/* ---------- case studies ---------- */
-.cases{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-.case .win-title{display:flex;align-items:center;gap:8px;}
-.case .win-body{padding:24px;}
-.case .tag{display:inline-block;font-family:var(--mono);font-size:11.5px;color:var(--accent);background:rgba(22,145,90,0.10);padding:4px 10px;border-radius:7px;margin-bottom:14px;}
-.case h3{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-0.01em;margin-bottom:11px;}
-.case p{font-size:14.5px;color:var(--ink-soft);margin-bottom:18px;}
-.case .read{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--accent);}
-.case .read svg{width:14px;height:14px;transition:transform .2s;}
-.case .read:hover svg{transform:translateX(3px);}
-
-/* ---------- about / operator ---------- */
-.about .win-body{padding:0;}
-.about-grid{display:grid;grid-template-columns:230px 1fr;}
-.about-left{padding:30px 28px;border-right:1px solid var(--hairline-soft);background:rgba(255,255,255,0.4);display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;}
-.avatar{width:96px;height:96px;border-radius:26px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.3),var(--shadow-sm);background:#dce6e3;}
-.avatar img{width:100%;height:100%;object-fit:cover;display:block;}
-.about-left .nm{font-family:var(--display);font-size:19px;font-weight:700;}
-.about-left .rl{font-size:13px;color:var(--ink-soft);}
-.loc-chip{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);background:rgba(20,40,45,0.05);border:1px solid var(--hairline-soft);padding:5px 11px;border-radius:8px;display:inline-flex;align-items:center;gap:6px;}
-.about-right{padding:30px 30px;}
-.about-right p{font-size:15px;color:var(--ink-soft);margin-bottom:16px;}
-.about-right p b{color:var(--ink);font-weight:600;}
-.about-right .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;}
-
-/* ---------- services / widgets ---------- */
-.widgets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-.widget{background:var(--glass-strong);border:1px solid var(--hairline);border-radius:var(--radius-card);padding:26px 24px;box-shadow:var(--shadow-sm);backdrop-filter:blur(16px);transition:transform .2s;}
-.widget:hover{transform:translateY(-3px);}
-.ico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 4px 10px -4px rgba(0,0,0,0.25);}
-.ico svg{width:23px;height:23px;color:#fff;}
-.ico.g1{background:linear-gradient(150deg,#22a766,#127a4c);}
-.ico.g2{background:linear-gradient(150deg,#3b9bd6,#1f6fa8);}
-.ico.g3{background:linear-gradient(150deg,#7d77e0,#5048b8);}
-.ico.g4{background:linear-gradient(150deg,#e8a13c,#c97a1c);}
-.ico.g5{background:linear-gradient(150deg,#e1697f,#c23e57);}
-.ico.g6{background:linear-gradient(150deg,#5a6b72,#384247);}
-.widget h3{font-family:var(--display);font-size:17.5px;font-weight:700;letter-spacing:-0.01em;margin-bottom:9px;}
-.widget p{font-size:14px;color:var(--ink-soft);}
-
-/* ---------- offer ---------- */
-.offer-wrap{display:grid;grid-template-columns:1fr;gap:0;}
-.offer .win-body{padding:0;}
-.offer-row{display:flex;align-items:flex-start;gap:22px;padding:24px 30px;border-bottom:1px solid var(--hairline-soft);}
-.offer-row:last-of-type{border-bottom:none;}
-.offer-price{font-family:var(--mono);font-size:27px;font-weight:600;color:var(--ink);min-width:150px;letter-spacing:-0.01em;line-height:1.1;}
-.offer-price.guar{color:var(--accent);font-size:19px;padding-top:4px;}
-.offer-price.locked{font-size:19px;color:var(--ink-soft);padding-top:4px;}
-.offer-price .per{display:block;font-size:12.5px;color:var(--ink-faint);font-weight:400;margin-top:4px;}
-.offer-txt h4{font-family:var(--display);font-size:16px;font-weight:700;margin-bottom:5px;}
-.offer-txt p{font-size:14px;color:var(--ink-soft);}
-.offer-foot{padding:22px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:rgba(255,255,255,0.45);}
-.offer-foot .note{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);}
-
-/* ---------- process ---------- */
-.proc{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
-.proc-phase{display:flex;flex-direction:column;gap:14px;}
-.proc-tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:8px;border-bottom:1px solid var(--hairline);}
-.proc-node{background:var(--glass-strong);border:1px solid var(--hairline);border-radius:16px;padding:18px 18px;box-shadow:var(--shadow-sm);position:relative;}
-.proc-node .n{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600;}
-.proc-node h3{font-family:var(--display);font-size:15.5px;font-weight:700;margin:6px 0 5px;line-height:1.25;}
-.proc-node p{font-size:13px;color:var(--ink-soft);}
-.proc-node.final{background:var(--panel);border-color:var(--panel);}
-.proc-node.final .n{color:#5fd08a;}
-.proc-node.final h3{color:#fff;}
-.proc-node.final p{color:rgba(255,255,255,0.55);}
-
-/* ---------- calculator ---------- */
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-.panel{background:var(--glass-strong);border:1px solid var(--hairline);border-radius:var(--radius-card);padding:26px 24px;box-shadow:var(--shadow-sm);backdrop-filter:blur(16px);}
-.panel+.panel{margin-top:18px;}
-.panel-label{display:flex;align-items:center;gap:9px;margin-bottom:24px;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--ink);}
-.panel-label svg{width:17px;height:17px;color:var(--accent);}
-.sg{margin-bottom:22px;}.sg:last-child{margin-bottom:0;}
-.srow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;}
-.slabel{font-size:14px;color:var(--ink-soft);}
-.sval{font-family:var(--mono);font-size:16px;font-weight:600;color:var(--ink);}
-.strack{position:relative;height:5px;background:rgba(20,40,45,0.10);border-radius:3px;}
-.sfill{position:absolute;top:0;left:0;height:100%;background:var(--accent);border-radius:3px;transition:width .1s;}
-.sbounds{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--ink-faint);margin-top:4px;}
-input[type="range"]{width:100%;margin-top:-7px;position:relative;z-index:2;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer;height:22px;}
-input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid rgba(20,40,45,0.12);box-shadow:0 1px 4px rgba(0,0,0,.22);cursor:pointer;margin-top:-7px;}
-input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid rgba(20,40,45,0.12);box-shadow:0 1px 4px rgba(0,0,0,.22);cursor:pointer;}
-.right-col{display:flex;flex-direction:column;gap:18px;}
-.metric-hero{background:var(--panel);border-radius:var(--radius-card);padding:28px 26px;box-shadow:var(--shadow-sm);}
-.metric-hero .m-label{font-family:var(--mono);font-size:11.5px;font-weight:500;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.06em;}
-.metric-hero .m-value{font-family:var(--mono);font-size:46px;font-weight:600;color:#5fd08a;line-height:1.05;margin-top:8px;letter-spacing:-0.02em;}
-.metric-hero .m-sub{font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;}
-.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.metric-card{background:var(--glass-strong);border:1px solid var(--hairline);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm);}
-.metric-card .m-label{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;}
-.metric-card .m-value{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--ink);line-height:1.1;margin-top:6px;}
-.info-banner{border-radius:12px;padding:14px 18px;font-size:13.5px;display:flex;align-items:flex-start;gap:11px;line-height:1.55;}
-.info-banner.pipeline{background:rgba(22,145,90,0.08);border:1px solid rgba(22,145,90,.18);color:var(--accent-deep);}
-.info-banner.warning{background:#fdf2e1;border:1px solid rgba(220,160,60,.25);color:#8a6620;}
-.info-banner svg{flex-shrink:0;margin-top:1px;width:16px;height:16px;}
-.funnel-card{background:var(--glass-strong);border:1px solid var(--hairline);border-radius:var(--radius-card);padding:24px 22px;box-shadow:var(--shadow-sm);}
-.funnel-flow{display:flex;align-items:center;justify-content:space-between;gap:4px;}
-.funnel-step{display:flex;align-items:center;}
-.funnel-box{background:rgba(255,255,255,0.7);border:1px solid var(--hairline);border-radius:11px;padding:11px 14px;display:flex;flex-direction:column;align-items:center;min-width:80px;}
-.funnel-box .f-val{font-family:var(--mono);font-size:18px;font-weight:600;color:var(--ink);}
-.funnel-box .f-label{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.04em;text-align:center;margin-top:3px;}
-.summary-card{background:var(--glass-strong);border:1px solid var(--hairline);border-radius:var(--radius-card);padding:22px 26px;font-size:14.5px;color:var(--ink-soft);line-height:1.8;box-shadow:var(--shadow-sm);}
-.summary-card strong{color:var(--ink);font-weight:600;}
-.calc-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#fff;border:none;border-radius:13px;padding:16px 26px;font-family:var(--body);font-size:15px;font-weight:600;cursor:pointer;width:100%;transition:.2s;box-shadow:0 6px 16px -6px rgba(15,117,72,0.55);}
-.calc-cta:hover{background:var(--accent-deep);transform:translateY(-1px);}
-.calc-cta svg{width:16px;height:16px;}
-
-/* ---------- faq ---------- */
-.faq-list{display:flex;flex-direction:column;gap:10px;max-width:760px;}
-.faq-item{background:var(--glass-strong);border:1px solid var(--hairline);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-sm);}
-.faq-q{padding:18px 24px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:var(--display);font-size:16px;font-weight:600;transition:.2s;}
-.faq-q:hover{background:rgba(20,40,45,0.03);}
-.faq-q svg{flex-shrink:0;width:18px;height:18px;transition:transform .3s;color:var(--ink-faint);}
-.faq-item.open .faq-q svg{transform:rotate(45deg);}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;padding:0 24px;}
-.faq-item.open .faq-a{max-height:320px;padding:0 24px 20px;}
-.faq-a p{font-size:14.5px;color:var(--ink-soft);line-height:1.7;}
-
-/* ---------- resources ---------- */
-.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
-.res-card{background:var(--glass-strong);border:1px solid var(--hairline);border-radius:16px;padding:22px 24px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:16px;transition:transform .2s;}
-.res-card:hover{transform:translateY(-2px);}
-.res-ico{width:40px;height:40px;border-radius:11px;background:var(--panel);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#5fd08a;}
-.res-ico svg{width:19px;height:19px;}
-.res-card h3{font-family:var(--display);font-size:15px;font-weight:600;line-height:1.3;flex:1;}
-.res-card .go{color:var(--ink-faint);flex-shrink:0;}
-
-/* ---------- booking ---------- */
-.booking{background:var(--panel);border-radius:var(--radius-card);overflow:hidden;box-shadow:var(--shadow);}
-.booking-grid{display:grid;grid-template-columns:1fr 1fr;}
-.booking-info{padding:48px 44px;}
-.booking-info h2{font-family:var(--display);font-size:30px;font-weight:800;color:#fff;letter-spacing:-0.02em;line-height:1.1;}
-.booking-info p{font-size:15.5px;color:rgba(255,255,255,.6);margin:18px 0 26px;line-height:1.7;}
-.booking-info .ck{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:28px;}
-.booking-info .ck li{display:flex;align-items:center;gap:11px;font-size:14.5px;color:rgba(255,255,255,.82);}
-.booking-info .ck svg{width:17px;height:17px;color:#5fd08a;flex-shrink:0;}
-.booking-cal{background:#fff;min-height:620px;}
-.booking-cal iframe{width:100%;height:100%;min-height:620px;border:none;display:block;}
-
-/* ---------- dock CTA ---------- */
-.dock-wrap{display:flex;justify-content:center;padding:20px 0 8px;}
-.dock{display:inline-flex;align-items:flex-end;gap:14px;background:rgba(255,255,255,0.55);border:1px solid var(--hairline);border-radius:24px;padding:14px 20px;box-shadow:var(--shadow);backdrop-filter:blur(24px);}
-.dock-app{display:flex;flex-direction:column;align-items:center;gap:7px;transition:transform .2s cubic-bezier(.2,.8,.3,1.3);}
-.dock-app:hover{transform:translateY(-8px);}
-.dock-ico{width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.4),0 6px 14px -6px rgba(0,0,0,0.3);}
-.dock-ico svg{width:26px;height:26px;color:#fff;}
-.dock-app span{font-size:11px;color:var(--ink-soft);font-weight:500;}
-
-/* ---------- footer ---------- */
-.footer{padding:44px 0 30px;border-top:1px solid var(--hairline);margin-top:36px;}
-.footer-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap;}
-.footer-brand{max-width:300px;}
-.footer-brand .fb-name{font-family:var(--display);font-weight:700;font-size:16px;margin-bottom:8px;}
-.footer-brand p{font-size:13px;color:var(--ink-soft);line-height:1.6;}
-.footer-links{display:flex;gap:48px;flex-wrap:wrap;}
-.footer-col h5{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:13px;}
-.footer-col a{display:block;font-size:13.5px;color:var(--ink-soft);margin-bottom:9px;transition:.2s;}
-.footer-col a:hover{color:var(--accent);}
-.footer-bottom{margin-top:34px;font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);}
-
-/* ---------- responsive ---------- */
-@media(max-width:900px){
-  .container{padding:0 22px;}
-  .section{padding:56px 0;}
-  .mb-menu,.mb-status{display:none;}
-  .hamburger{display:block;}
-  .mobile-menu.open{display:flex;}
-  .hero{padding:84px 0 44px;}
-  .hero-grid{grid-template-columns:1fr;gap:34px;}
-  .stats{grid-template-columns:1fr 1fr;}
-  .cases{grid-template-columns:1fr;}
-  .widgets{grid-template-columns:1fr 1fr;}
-  .about-grid{grid-template-columns:1fr;}
-  .about-left{border-right:none;border-bottom:1px solid var(--hairline-soft);}
-  .calc-grid{grid-template-columns:1fr;}
-  .proc{grid-template-columns:1fr 1fr;}
-  .funnel-flow{flex-wrap:wrap;justify-content:center;gap:8px;}
-  .booking-grid{grid-template-columns:1fr;}
-  .booking-info{padding:36px 28px;}
-  .booking-cal,.booking-cal iframe{min-height:560px;}
-  .offer-row{flex-direction:column;gap:8px;}
-  .offer-price{min-width:0;}
-}
-@media(max-width:540px){
-  .stats,.widgets,.res-grid,.proc{grid-template-columns:1fr;}
-  .footer-links{gap:30px;}
-}
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;}
-}
-</style>
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/schibsted-grotesk-500.woff2) format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/schibsted-grotesk-600.woff2) format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/schibsted-grotesk-700.woff2) format('woff2')}
+@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/schibsted-grotesk-800.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/inter-400.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/inter-500.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/inter-600.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/inter-700.woff2) format('woff2')}
+body{margin:0;background:#F7F7F5}
+a{color:#0F0F12}a:hover{color:#5B5E66}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.d{font-family:'Schibsted Grotesk',system-ui,sans-serif;letter-spacing:-0.03em}
+.h2{font-size:clamp(32px,4.3vw,56px);line-height:1.05;font-weight:700;margin:0;max-width:900px}
+.lead{font-size:18px;line-height:1.6;color:#5B5E66;margin:0;max-width:600px}
+.tag{font-size:13px;font-weight:600;color:#5B5E66;letter-spacing:0}
+.hl{background:linear-gradient(transparent 58%,#CCF36B 58%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}.dk .hl{background:none;color:#CCF36B;padding:0}
+.eb{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:#fff;border:1px solid #E4E4DF;border-radius:999px;padding:6px 14px;align-self:flex-start;letter-spacing:0}.eb::before{content:"";width:7px;height:7px;border-radius:50%;background:#A9CC3E}.dk .eb{background:#17181D;border-color:#2E3038;color:#fff}.dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#D6D6CF 1.1px,transparent 1.3px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 95%);mask-image:linear-gradient(180deg,#000 40%,transparent 95%)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;background:#0F0F12;color:#fff;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.btn:hover{background:#2A2B31;color:#fff}
+.sec{padding:112px 0}h1,h2,h3{text-wrap:balance}h3{line-height:1.15}
+.logo{height:44px;border-radius:8px;background:#ECECE8;display:flex;align-items:center;justify-content:center;font-size:12px;color:#7C7F87}
+.chk{display:flex;gap:12px;align-items:flex-start}.gc{width:14px;height:14px;border-radius:3px;background:#E4E4DF;transition:background 1.4s ease}.gc:hover{background:#0F0F12;transition:none}.gc.on{background:#0F0F12}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}@keyframes sweep{to{background-size:100% 100%}}@keyframes mq{to{transform:translateX(-50%)}}@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.in{animation:up .8s cubic-bezier(.2,.7,.2,1) both}.dl1{animation-delay:.12s}.dl2{animation-delay:.24s}.dl3{animation-delay:.4s}
+.sw{background:linear-gradient(transparent 58%,#CCF36B 58%) no-repeat 0 0/0% 100%;padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:sweep .9s .7s cubic-bezier(.6,0,.2,1) forwards}
+.mqw{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.mq{display:flex;gap:10px;width:max-content;animation:mq 36s linear infinite}.mq.rev{animation-direction:reverse}.mq .logo{width:150px;flex:none}.mq.lgs{gap:0;align-items:center;animation-duration:55s}.mq.lgs.slow{animation-duration:65s}.lgi{width:auto;margin-right:64px;opacity:.5;flex:none;transition:opacity .2s}.lgi:hover{opacity:.9}.cli{width:auto;opacity:.6;flex:none}.wm{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.02em;color:#8A8D95}.mqw:hover .mq{animation-play-state:paused}
+@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 35%}.gr{transform-origin:left;animation:grow linear both;animation-timeline:view();animation-range:entry 10% entry 60%}}
+.lift{transition:transform .25s ease,box-shadow .25s ease}.lift:hover{transform:translateY(-4px);box-shadow:0 18px 36px -24px rgba(15,15,18,.45)}
+.btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(4px)}nav a:not(.btn){background:linear-gradient(currentColor,currentColor) no-repeat 0 100%/0% 1.5px;transition:background-size .25s;padding-bottom:2px}nav a:not(.btn):hover{background-size:100% 1.5px;color:#0F0F12}
+.acc{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1),opacity .3s}.acc.open{grid-template-rows:1fr;opacity:1}.acc>div{overflow:hidden}
+.pl{display:inline-flex;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.qo .pl{transform:rotate(135deg)}.q:hover .pl{transform:scale(1.08)}.qo:hover .pl{transform:rotate(135deg) scale(1.08)}
+.ping{animation:pulse 1.8s ease-in-out infinite}.num{transition:color .25s}.rrow:hover .num{color:#CCF36B}.stp .dot{transition:transform .3s}.stp:hover .dot{transform:scale(1.15) rotate(-8deg)}
+.node{position:relative;background:#F7F7F5;border:1px solid #E4E4DF;border-radius:12px;padding:14px;font-size:14px;font-weight:600;line-height:1.3;display:flex;flex-direction:column;gap:10px;min-height:96px;box-sizing:border-box;transition:transform .2s,border-color .2s}.node:hover{transform:translateY(-3px);border-color:#0F0F12}.node:not(.last)::after{content:'→';position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-size:13px;color:#7C7F87;z-index:1}.nn{width:24px;height:24px;border-radius:50%;background:#0F0F12;color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.step{display:flex;gap:48px;flex-wrap:wrap;align-items:flex-start;padding-top:40px;border-top:1px solid #D9D9D3}.stxt{flex:1 1 360px;display:flex;flex-direction:column;gap:14px}.sart{flex:1.25 1 460px;min-width:0;background:#fff;border:1px solid #E4E4DF;border-radius:16px;padding:26px;box-sizing:border-box}.snum{font-size:15px;font-weight:800;color:#5B5E66}.sh{margin:0;font-size:32px;font-weight:700;line-height:1.1}.sp{margin:0;color:#5B5E66;font-size:16px;line-height:1.65}.sl{display:flex;flex-direction:column;gap:8px;font-size:15px;margin-top:4px}
+.tc{padding:12px 10px 12px 0;border-bottom:1px solid #ECECE8;vertical-align:top}.fbox{border:1px solid #E4E4DF;background:#F7F7F5;border-radius:10px;padding:12px 16px;display:flex;flex-direction:column;gap:2px;font-size:14px}.fbox span{color:#5B5E66;font-size:13px}.farr{text-align:center;color:#9A9DA5;font-size:16px;line-height:24px}.ann{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#CCF36B;color:#0F0F12;font-size:11px;font-weight:700;align-items:center;justify-content:center;margin-right:6px;vertical-align:1px}
+.spec{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #ECECE8}.spec span{color:#5B5E66}.rt{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid #ECECE8}.rq{width:150px;flex:none;font-weight:600}.bar{display:flex;align-items:center;gap:12px}.bl{width:150px;flex:none}.bt{flex:1;height:10px;border-radius:5px;background:#F0F0EC;overflow:hidden}.bt div{height:100%;border-radius:5px}.bv{width:40px;text-align:right;font-weight:600}.ba{width:76px;text-align:center;font-size:12px;font-weight:600;border:1px solid #D9D9D3;border-radius:999px;padding:2px 0}
+.cm{padding:16px 22px;border-top:1px solid #D9D9D3;color:#5B5E66;font-weight:600;font-size:14px;vertical-align:top}.cv{padding:16px 22px;border-top:1px solid #D9D9D3;vertical-align:top}.cx{padding:16px 22px;border-top:1px solid #2E3038;background:#0F0F12;color:#fff;vertical-align:top;font-weight:500}
+.mcta{display:none}@media (max-width:720px){.mcta{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:30;justify-content:center;align-items:center;min-height:52px;border-radius:999px;background:#0F0F12;color:#fff;font-weight:600;text-decoration:none;box-shadow:0 12px 32px -12px rgba(15,15,18,.6)}footer{padding-bottom:84px}nav a:not(.btn){display:none}.sec{padding:72px 0}.wrap{padding:0 20px}.rt{flex-direction:column;gap:4px}.rq{width:auto}.bl{width:110px}.sart{padding:20px}.step{gap:28px}.sh{font-size:27px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.sw{background-size:100% 100%}}
+html{scroll-behavior:smooth}</style>
 </head>
 <body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F0F12; background: #F7F7F5; font-size: 16px; line-height: 1.5">
 
-<nav class="menubar">
-  <div class="menubar-inner">
-    <div class="mb-left">
-      <a href="#home" class="mb-brand">
-        <span class="mb-mark"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13.4 5.6a1 1 0 0 0-1.7 0L8.9 10.4 7.7 8.7a1 1 0 0 0-1.65.05L2.2 14.9A1 1 0 0 0 3 16.5h18a1 1 0 0 0 .84-1.54L13.4 5.6Z"/></svg></span>
-        OutboundApex
-      </a>
-      <div class="mb-menu">
-        <a href="#results">Results</a>
-        <a href="#cases">Case studies</a>
-        <a href="#services">What I do</a>
-        <a href="#offer">The offer</a>
-        <a href="#about">About</a>
-      </div>
-    </div>
-    <div class="mb-right">
-      <a href="#call" class="btn btn-primary mb-cta">Book a call</a>
-      <button class="hamburger" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16242a" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
-    </div>
-  </div>
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(247,247,245,0.86); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid #E4E4DF">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 80px">
+<a href="#top" class="d" style="display: flex; align-items: center; gap: 10px; text-decoration: none; font-size: 24px; font-weight: 800">
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3 24 23H2z" fill="#0F0F12"></path><path d="M13 12 18 21H8z" fill="#CCF36B"></path></svg>
+Apex
+</a>
+<nav style="display: flex; align-items: center; gap: 30px; flex-wrap: wrap; font-size: 15px; font-weight: 500">
+<a href="#results" style="text-decoration: none">Results</a>
+<a href="#how" style="text-decoration: none">Process</a>
+<a href="#pricing" style="text-decoration: none">Pricing</a>
+<a href="#faq" style="text-decoration: none">FAQ</a>
+<a href="#book" class="btn" style="min-height: 44px; padding: 0 20px; font-size: 14px">Book a call</a>
 </nav>
-<div class="mobile-menu" id="mm">
-  <a href="#results" onclick="document.getElementById('mm').classList.remove('open')">Results</a>
-  <a href="#cases" onclick="document.getElementById('mm').classList.remove('open')">Case studies</a>
-  <a href="#services" onclick="document.getElementById('mm').classList.remove('open')">What I do</a>
-  <a href="#offer" onclick="document.getElementById('mm').classList.remove('open')">The offer</a>
-  <a href="#about" onclick="document.getElementById('mm').classList.remove('open')">About</a>
-  <a href="#call" class="btn btn-primary" onclick="document.getElementById('mm').classList.remove('open')">Book a call</a>
 </div>
+</header>
 
 <!-- HERO -->
-<section class="hero" id="home"><div class="container">
-  <div class="hero-center">
-    <h1>I put qualified meetings on your calendar. You only pay for the ones that <em>show up.</em></h1>
-    <div class="hero-btns">
-      <a href="#call" class="btn btn-primary">Book a call <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <a href="#results" class="btn btn-glass">See the results</a>
-    </div>
-    <p class="hero-trust"><b>750+</b> meetings booked · <b>8+</b> B2B verticals · enterprise &amp; SMB</p>
-    <div class="win mail">
-      <div class="win-bar"><span class="lights"><i></i><i></i><i></i></span><span class="win-title">New Message</span></div>
-      <div class="mail-head">
-        <div class="mail-row"><span class="k">From</span><span class="v">Mark</span></div>
-        <div class="mail-row"><span class="k">To</span><span class="v">You</span></div>
-        <div class="mail-row"><span class="k">Subject</span><span class="v mail-subject">Qualified meetings, booked for you</span></div>
-      </div>
-      <div class="mail-body">
-        <p>I book <span class="hl">6-12 qualified sales meetings a month</span> for B2B companies - and you only pay for <span class="hl">the ones that show up.</span></p>
-        <p>I run the entire system: deliverability infrastructure, ICP-matched prospect lists, the scripts, and same-day reply handling.</p>
-        <p>750+ meetings booked across 8+ verticals, including teams at <b>Nestlé, Eni, Linde</b> and <b>Worldline.</b></p>
-        <p>No meeting in your first 30 days? <span class="hl">Your tech fee is refunded.</span></p>
-      </div>
-      <div class="mail-foot"><div class="mail-sig">- Mark · OutboundApex · Vilnius, LT</div></div>
-    </div>
-  </div>
-</div></section>
+<section id="top" style="padding: 80px 0 64px; position: relative">
+<div class="dots" aria-hidden="true"></div>
+<div class="wrap" style="position: relative; display: flex; gap: 64px; flex-wrap: wrap; align-items: center">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 30px">
+<h1 class="d in" style="margin: 0; font-size: clamp(36px, 4.6vw, 64px); line-height: 1.08; letter-spacing: -0.025em; font-weight: 800; max-width: 15em">We send 1,000+ AI&#8209;researched cold emails a day and <span class="sw">book the interested buyers onto your calendar.</span></h1>
+<p class="lead in dl1" style="font-size: 20px; max-width: 580px">Every company is scored and researched using AI, so each email is specific to their problems. Our setup gets it into the inbox, not spam. You pay a monthly fee + a fee for each qualified meeting that shows up.</p>
+<div class="in dl2" style="display: flex; align-items: center; gap: 22px; flex-wrap: wrap">
+<a href="#book" class="btn">Book a 30-min call <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#CCF36B" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a>
+<a href="#how" style="font-weight: 600; font-size: 15px; text-underline-offset: 5px">See how it works</a>
+</div>
+<div class="in dl2" style="display: flex; align-items: center; gap: 10px; font-size: 15px; color: #5B5E66"><span style="width: 8px; height: 8px; border-radius: 50%; background: #A9CC3E; flex: none"></span>Built for B2B companies selling $30K+ deals</div>
+</div>
+<div class="in dl3" style="flex: 1 1 360px; max-width: 440px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #fff; border-radius: 16px; border: 1px solid #E4E4DF; box-shadow: 0 24px 48px -28px rgba(15,15,18,0.35); padding: 22px 24px 18px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box; font-size: 14px; line-height: 1.45">
+<div style="display: flex; gap: 14px; align-items: flex-start">
+<span style="width: 16px; height: 16px; border-radius: 4px; background: #A9CC3E; flex: none; margin-top: 6px"></span>
+<div><div class="d" style="font-size: 21px; font-weight: 600; line-height: 1.25">Intro call: [Company] and [Your company]</div>
+<div style="color: #5B5E66; margin-top: 4px">Thursday, 15 January · 15:00 – 15:30</div></div>
+</div>
+<div style="display: flex; gap: 14px; align-items: flex-start; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B5E66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3"></path></svg><span style="background: #0F0F12; color: #fff; border-radius: 6px; padding: 7px 14px; font-size: 13px; font-weight: 600">Join video call</span></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B5E66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="9" cy="8" r="3.2"></circle><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"></path><path d="M16 5.5a3 3 0 0 1 0 5.6M18 13.8c1.8.6 3 2.4 3 4.7"></path></svg><div style="display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div style="color: #5B5E66">2 guests · 2 yes</div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="position: relative; width: 30px; height: 30px; border-radius: 50%; background: #0F0F12; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: none">Y<span style="position: absolute; right: -2px; bottom: -2px; width: 13px; height: 13px; border-radius: 50%; background: #1E8E3E; border: 2px solid #fff; display: inline-flex; align-items: center; justify-content: center"><svg width="7" height="7" viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><path d="M1.5 5.2l2.2 2.2 4.8-5"></path></svg></span></span><div><div style="font-weight: 600">You</div><div style="font-size: 12px; color: #5B5E66">Organiser</div></div></div>
+<div style="display: flex; gap: 10px; align-items: center"><span style="position: relative; width: 30px; height: 30px; border-radius: 50%; background: #6B7FD7; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: none">N<span style="position: absolute; right: -2px; bottom: -2px; width: 13px; height: 13px; border-radius: 50%; background: #1E8E3E; border: 2px solid #fff; display: inline-flex; align-items: center; justify-content: center"><svg width="7" height="7" viewBox="0 0 10 10" fill="none" stroke="#fff" stroke-width="2.2" aria-hidden="true"><path d="M1.5 5.2l2.2 2.2 4.8-5"></path></svg></span></span><div><div style="font-weight: 600">[Name]</div><div style="font-size: 12px; color: #5B5E66">CFO, [Company]</div></div></div>
+</div></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B5E66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 6h14M5 11h14M5 16h9"></path></svg><div style="color: #2B2D33">Booked from cold email. They wrote back: <span style="font-style: italic">"Good timing actually, we've been looking into this. Thursday afternoon works for me."</span></div></div>
+<div style="display: flex; gap: 14px; align-items: flex-start; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B5E66" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20.5a2 2 0 0 0 4 0"></path></svg><span style="color: #5B5E66">1 day before, 1 hour before</span></div>
+<div style="border-top: 1px solid #E4E4DF; padding-top: 14px; display: flex; align-items: center; gap: 10px; font-size: 13px">
+<span style="color: #5B5E66; margin-right: auto">Going?</span>
+<span style="border: 1px solid #0F0F12; background: #0F0F12; color: #fff; border-radius: 999px; padding: 4px 14px; font-weight: 600">Yes</span>
+<span style="border: 1px solid #D9D9D3; border-radius: 999px; padding: 4px 14px; color: #5B5E66">No</span>
+<span style="border: 1px solid #D9D9D3; border-radius: 999px; padding: 4px 14px; color: #5B5E66">Maybe</span>
+</div>
+</div>
+<div style="font-size: 13px; color: #5B5E66; padding-left: 4px">Example invite. You only pay once they show up.</div>
+</div>
+</div>
+<div class="wrap" style="position: relative; margin-top: 72px">
+<div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 16px; border-top: 1px solid #0F0F12">
+<div style="padding: 22px 20px 0 0"><div class="d" style="font-size: 44px; font-weight: 700">750+</div><div style="font-size: 14px; color: #5B5E66">qualified meetings booked</div></div>
+<div style="padding: 22px 20px 0 0"><div class="d" style="font-size: 44px; font-weight: 700">$200K</div><div style="font-size: 14px; color: #5B5E66">largest deal sourced (ACV)</div></div>
+<div style="padding: 22px 20px 0 0"><div class="d" style="font-size: 44px; font-weight: 700">95%+</div><div style="font-size: 14px; color: #5B5E66">average inbox placement</div></div>
+</div>
+</div>
+</section>
 
-<!-- TRUST -->
-<section class="trust"><div class="container">
-  <div class="trust-strip">
-    <div class="trust-label">Meetings booked with teams at</div>
-    <div class="marquee"><div class="marquee-track">
-      <img src="https://framerusercontent.com/images/DgN3vTsZMOIEfu3GOjxber7xo8.png?scale-down-to=2048" alt="">
-      <img src="https://framerusercontent.com/images/3nzisy3RJ9v2YyKE1Jo2LZ2Kmo.png" alt="">
-      <img src="https://framerusercontent.com/images/9rFc8iNoPhKl2Nu8q182yRw.png" alt="">
-      <img src="https://framerusercontent.com/images/0i6GHyLB8ImhR3hpVWflGU97KU.png" alt="">
-      <img src="https://framerusercontent.com/images/j5YKbkDVi9MT3d49YwfGEv3zxs.png" alt="">
-      <img src="https://framerusercontent.com/images/voVQ3Yjx5smdvSod9VoBclzjdI.png" alt="">
-      <img src="https://framerusercontent.com/images/g3M2ZU2Zq7lfbb6A0Zx0Bj4QIE.png" alt="">
-      <img src="https://marketingcenter.stonex.com/m/572f3403a7dde954/original/StoneX-logo-black-137x30.svg" alt="StoneX" class="sm">
-      <img src="https://truelayer-public-assets.s3-eu-west-1.amazonaws.com/logo/mark/tl-charcoal.svg" alt="TrueLayer" class="sm">
-      <img src="https://www.rs2.com/wp-content/uploads/2023/06/logo-1.png" alt="RS2" class="sm">
-      <img src="https://framerusercontent.com/images/DgN3vTsZMOIEfu3GOjxber7xo8.png?scale-down-to=2048" alt="">
-      <img src="https://framerusercontent.com/images/3nzisy3RJ9v2YyKE1Jo2LZ2Kmo.png" alt="">
-      <img src="https://framerusercontent.com/images/9rFc8iNoPhKl2Nu8q182yRw.png" alt="">
-      <img src="https://framerusercontent.com/images/0i6GHyLB8ImhR3hpVWflGU97KU.png" alt="">
-      <img src="https://framerusercontent.com/images/j5YKbkDVi9MT3d49YwfGEv3zxs.png" alt="">
-      <img src="https://framerusercontent.com/images/voVQ3Yjx5smdvSod9VoBclzjdI.png" alt="">
-      <img src="https://framerusercontent.com/images/g3M2ZU2Zq7lfbb6A0Zx0Bj4QIE.png" alt="">
-      <img src="https://marketingcenter.stonex.com/m/572f3403a7dde954/original/StoneX-logo-black-137x30.svg" alt="StoneX" class="sm">
-      <img src="https://truelayer-public-assets.s3-eu-west-1.amazonaws.com/logo/mark/tl-charcoal.svg" alt="TrueLayer" class="sm">
-      <img src="https://www.rs2.com/wp-content/uploads/2023/06/logo-1.png" alt="RS2" class="sm">
-    </div></div>
-  </div>
-</div></section>
+<!-- LOGOS -->
+<section style="padding: 48px 0 64px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; gap: 14px 24px; align-items: center; flex-wrap: wrap">
+<span class="tag" style="width: 170px; flex: none">Campaigns run for</span>
+<div style="flex: 1 1 500px; min-width: 0; display: flex; flex-wrap: wrap; gap: 18px 48px; align-items: center"><img src="/assets/logos/unit203.png" alt="Unit203" class="cli" style="height: 23px"><img src="/assets/logos/creations.png" alt="CreationsUnlimited" class="cli" style="height: 16px"><img src="/assets/logos/ruepoint.png" alt="Ruepoint" class="cli" style="height: 20px"><img src="/assets/logos/redsky.png" alt="Redsky Engineering" class="cli" style="height: 19px"><img src="/assets/logos/goodsteward.png" alt="Good Steward Financial" class="cli" style="height: 28px"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span class="tag">Meetings booked with</span>
+<div style="display: flex; flex-direction: column; gap: 26px"><div class="mqw"><div class="mq lgs "><img src="/assets/logos/nestle.png" alt="Nestlé" class="lgi" style="height: 34px"><img src="/assets/logos/worldline.png" alt="Worldline" class="lgi" style="height: 18px"><img src="/assets/logos/greenworks.png" alt="Greenworks" class="lgi" style="height: 22px"><img src="/assets/logos/airbus.png" alt="Airbus" class="lgi" style="height: 23px"><img src="/assets/logos/nuvei.png" alt="Nuvei" class="lgi" style="height: 27px"><img src="/assets/logos/sleepdoctor.png" alt="Sleep Doctor" class="lgi" style="height: 23px"><img src="/assets/logos/linde.png" alt="Linde" class="lgi" style="height: 25px"><img src="/assets/logos/youngla.png" alt="YoungLA" class="lgi" style="height: 18px"><img src="/assets/logos/nestle.png" alt="" aria-hidden="true" class="lgi" style="height: 34px"><img src="/assets/logos/worldline.png" alt="" aria-hidden="true" class="lgi" style="height: 18px"><img src="/assets/logos/greenworks.png" alt="" aria-hidden="true" class="lgi" style="height: 22px"><img src="/assets/logos/airbus.png" alt="" aria-hidden="true" class="lgi" style="height: 23px"><img src="/assets/logos/nuvei.png" alt="" aria-hidden="true" class="lgi" style="height: 27px"><img src="/assets/logos/sleepdoctor.png" alt="" aria-hidden="true" class="lgi" style="height: 23px"><img src="/assets/logos/linde.png" alt="" aria-hidden="true" class="lgi" style="height: 25px"><img src="/assets/logos/youngla.png" alt="" aria-hidden="true" class="lgi" style="height: 18px"></div></div><div class="mqw"><div class="mq lgs rev"><img src="/assets/logos/eni.png" alt="Eni" class="lgi" style="height: 34px"><img src="/assets/logos/flywire.png" alt="Flywire" class="lgi" style="height: 28px"><img src="/assets/logos/lectric.png" alt="Lectric eBikes" class="lgi" style="height: 20px"><img src="/assets/logos/trimble.png" alt="Trimble" class="lgi" style="height: 24px"><img src="/assets/logos/emoni.png" alt="emoni" class="lgi" style="height: 21px"><img src="/assets/logos/supersmile.png" alt="Supersmile" class="lgi" style="height: 22px"><img src="/assets/logos/nfu-mutual.png" alt="NFU Mutual" class="lgi" style="height: 34px"><img src="/assets/logos/sundayscaries.png" alt="Sunday Scaries" class="lgi" style="height: 34px"><img src="/assets/logos/eni.png" alt="" aria-hidden="true" class="lgi" style="height: 34px"><img src="/assets/logos/flywire.png" alt="" aria-hidden="true" class="lgi" style="height: 28px"><img src="/assets/logos/lectric.png" alt="" aria-hidden="true" class="lgi" style="height: 20px"><img src="/assets/logos/trimble.png" alt="" aria-hidden="true" class="lgi" style="height: 24px"><img src="/assets/logos/emoni.png" alt="" aria-hidden="true" class="lgi" style="height: 21px"><img src="/assets/logos/supersmile.png" alt="" aria-hidden="true" class="lgi" style="height: 22px"><img src="/assets/logos/nfu-mutual.png" alt="" aria-hidden="true" class="lgi" style="height: 34px"><img src="/assets/logos/sundayscaries.png" alt="" aria-hidden="true" class="lgi" style="height: 34px"></div></div><div class="mqw"><div class="mq lgs slow"><img src="/assets/logos/plug-power.png" alt="Plug Power" class="lgi" style="height: 28px"><img src="/assets/logos/galp.png" alt="Galp" class="lgi" style="height: 32px"><img src="/assets/logos/lazzoni.png" alt="Lazzoni" class="lgi" style="height: 19px"><img src="/assets/logos/a2a.png" alt="A2A" class="lgi" style="height: 31px"><img src="/assets/logos/seaway7.png" alt="Seaway7" class="lgi" style="height: 20px"><img src="/assets/logos/sullen.png" alt="Sullen Art Collective" class="lgi" style="height: 34px"><img src="/assets/logos/zorlu.png" alt="Zorlu" class="lgi" style="height: 23px"><img src="/assets/logos/rollingsquare.png" alt="Rolling Square" class="lgi" style="height: 18px"><img src="/assets/logos/bellabeat.png" alt="Bellabeat" class="lgi" style="height: 22px"><img src="/assets/logos/plug-power.png" alt="" aria-hidden="true" class="lgi" style="height: 28px"><img src="/assets/logos/galp.png" alt="" aria-hidden="true" class="lgi" style="height: 32px"><img src="/assets/logos/lazzoni.png" alt="" aria-hidden="true" class="lgi" style="height: 19px"><img src="/assets/logos/a2a.png" alt="" aria-hidden="true" class="lgi" style="height: 31px"><img src="/assets/logos/seaway7.png" alt="" aria-hidden="true" class="lgi" style="height: 20px"><img src="/assets/logos/sullen.png" alt="" aria-hidden="true" class="lgi" style="height: 34px"><img src="/assets/logos/zorlu.png" alt="" aria-hidden="true" class="lgi" style="height: 23px"><img src="/assets/logos/rollingsquare.png" alt="" aria-hidden="true" class="lgi" style="height: 18px"><img src="/assets/logos/bellabeat.png" alt="" aria-hidden="true" class="lgi" style="height: 22px"></div></div></div>
+</div>
+</div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="sec">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px">
+<span class="eb">The problem</span>
+<h2 class="d h2">Most people who'd buy from you <span class="hl">have never heard of you.</span></h2>
+<p class="lead">Referrals got you here, but they only reach people who already know you. When they slow down, most teams try cold email and hit the same three problems.</p>
+</div>
+<div style="display: flex; gap: 56px; flex-wrap: wrap; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column">
+<div class="rv" style="display: flex; gap: 28px; padding: 30px 0; border-top: 1px solid #0F0F12">
+<span class="d" style="font-size: 18px; font-weight: 700; width: 36px; flex: none">01</span>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 class="d" style="margin: 0; font-size: 28px; font-weight: 700">Your emails land in spam</h3><p style="margin: 0; color: #5B5E66; line-height: 1.6">Lookalike domains, a warmup tool and one template on repeat. That's the setup most agencies still sell, and it's exactly what blocklists like Spamhaus now look for. Once you're listed, every email you send goes nowhere.</p></div>
+</div>
+<div class="rv" style="display: flex; gap: 28px; padding: 30px 0; border-top: 1px solid #D9D9D3">
+<span class="d" style="font-size: 18px; font-weight: 700; width: 36px; flex: none">02</span>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 class="d" style="margin: 0; font-size: 28px; font-weight: 700">Most of your market has never heard of you</h3><p style="margin: 0; color: #5B5E66; line-height: 1.6">Referrals only travel through people who already know you. With cold email, you pick exactly who hears from you, and when.</p></div>
+</div>
+<div class="rv" style="display: flex; gap: 28px; padding: 30px 0; border-top: 1px solid #D9D9D3; border-bottom: 1px solid #D9D9D3">
+<span class="d" style="font-size: 18px; font-weight: 700; width: 36px; flex: none">03</span>
+<div style="display: flex; flex-direction: column; gap: 8px"><h3 class="d" style="margin: 0; font-size: 28px; font-weight: 700">Warm replies go cold</h3><p style="margin: 0; color: #5B5E66; line-height: 1.6">Someone replies "sounds interesting" and hears back the next afternoon. By then they've moved on. Same with no-shows nobody follows up on.</p></div>
+</div>
+</div>
+<div class="rv" style="flex: 1 1 320px; max-width: 400px">
+<div style="background: #fff; border: 1px solid #E4E4DF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: grid; grid-template-columns: repeat(10, 14px); gap: 4px" role="img" aria-label="Grid of 100 squares with one highlighted, showing 1 percent coverage">
+<div class="gc on ping"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div><div class="gc"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div class="d" style="font-size: 40px; font-weight: 700; line-height: 1">1 in 100</div>
+<p style="margin: 0; font-size: 14px; color: #5B5E66; line-height: 1.5">If 6,000 companies fit who you sell to and 60 of them know you, referrals can only ever reach 1% of your market.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- WHY OUTBOUND -->
+<section id="why" class="sec" style="background: #fff; border-top: 1px solid #E4E4DF">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px"><span class="eb">Why cold email</span>
+<h2 class="d h2" style="max-width: 820px">The three ways most B2B companies <span class="hl">find new clients.</span></h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch">
+<div class="rv lift" style="border: 1px solid #D9D9D3; border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 18px">
+<h3 class="d" style="margin: 0; font-size: 26px; font-weight: 700">Referrals</h3>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px">
+<div><div class="tag" style="font-size: 12px">Who you reach</div><div>People who already know you</div></div>
+<div><div class="tag" style="font-size: 12px">When</div><div>Whenever someone thinks of you</div></div>
+<div><div class="tag" style="font-size: 12px">Scale up next month?</div><div>No</div></div>
+</div>
+</div>
+<div class="rv lift" style="border: 1px solid #D9D9D3; border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 18px">
+<h3 class="d" style="margin: 0; font-size: 26px; font-weight: 700">Paid ads</h3>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px">
+<div><div class="tag" style="font-size: 12px">Who you reach</div><div>Whoever the platform picks</div></div>
+<div><div class="tag" style="font-size: 12px">When</div><div>While the budget runs</div></div>
+<div><div class="tag" style="font-size: 12px">Scale up next month?</div><div>Yes, at a rising cost per lead</div></div>
+</div>
+</div>
+<div class="rv lift" style="background: #0F0F12; color: #fff; border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 class="d" style="margin: 0; font-size: 26px; font-weight: 700">Cold email</h3><span style="background: #CCF36B; color: #0F0F12; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 600">What we run</span></div>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 15px">
+<div><div style="font-size: 12px; font-weight: 600; color: #A7AAB2">Who you reach</div><div>The exact companies and titles you choose</div></div>
+<div><div style="font-size: 12px; font-weight: 600; color: #A7AAB2">When</div><div>Every week, on schedule</div></div>
+<div><div style="font-size: 12px; font-weight: 600; color: #A7AAB2">Scale up next month?</div><div>Yes: 1,000+ emails a day to buyers you pick by name</div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
 
 <!-- RESULTS -->
-<section class="section" id="results"><div class="container">
-  <div class="section-head">
-    <div class="eyebrow">// The numbers</div>
-    <h2>Results, not promises</h2>
-    <p>Every figure below comes from live campaigns - my own and my clients'.</p>
-  </div>
-  <div class="stats">
-    <div class="stat"><div class="num">750<span>+</span></div><div class="lbl">Qualified meetings booked</div></div>
-    <div class="stat"><div class="num">8<span>+</span></div><div class="lbl">B2B verticals delivered in</div></div>
-    <div class="stat"><div class="num">98<span>%</span></div><div class="lbl">Inbox deliverability maintained</div></div>
-    <div class="stat"><div class="num">3-5<span>K</span></div><div class="lbl">Ideal prospects reached / month</div></div>
-  </div>
-</div></section>
+<section id="results" class="sec dk" style="background: #0F0F12; color: #fff">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+<div class="rv" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 20px"><span class="eb">Results</span>
+<h2 class="d h2" style="max-width: 640px">What we've done for <span class="hl">other companies.</span></h2></div>
+<p style="margin: 0; color: #A7AAB2; max-width: 380px; font-size: 16px; line-height: 1.6">Some client names are withheld. Figures come from campaign records and CRM data.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div class="rv lift" style="background: #17181D; border: 1px solid #2E3038; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; color: #CCF36B">Unit203 · Ecommerce development &amp; CRO</div>
+<div class="d" style="font-size: clamp(56px, 6vw, 76px); font-weight: 800; line-height: 0.9; color: #CCF36B">250+</div>
+<div class="d" style="font-size: 21px; font-weight: 700">qualified meetings in 22 months</div>
+<p style="margin: 0; color: #C9CCD3; font-size: 15px; line-height: 1.6">We ran all of it: the sending setup, the lists, the emails, the replies and the booking. It became their most reliable way to win new retainers.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px"><span style="font-size: 12px; font-weight: 600; color: #D6D8DE; border: 1px solid #2E3038; border-radius: 999px; padding: 4px 10px">600+ leads</span><span style="font-size: 12px; font-weight: 600; color: #D6D8DE; border: 1px solid #2E3038; border-radius: 999px; padding: 4px 10px">~11 meetings a month</span><span style="font-size: 12px; font-weight: 600; color: #D6D8DE; border: 1px solid #2E3038; border-radius: 999px; padding: 4px 10px">$10–12K retainers</span></div>
+</div><div class="rv lift" style="background: #17181D; border: 1px solid #2E3038; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; color: #CCF36B">Fintech software partner · name withheld</div>
+<div class="d" style="font-size: clamp(56px, 6vw, 76px); font-weight: 800; line-height: 0.9; color: #CCF36B">$100K</div>
+<div class="d" style="font-size: 21px; font-weight: 700">largest deal closed (ACV)</div>
+<p style="margin: 0; color: #C9CCD3; font-size: 15px; line-height: 1.6">100+ discovery calls with C-suite and product leaders, reaching about 1 in 8 companies in a market of ~800. We ran every deal from the first email to the signed contract.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px"><span style="font-size: 12px; font-weight: 600; color: #D6D8DE; border: 1px solid #2E3038; border-radius: 999px; padding: 4px 10px">100+ discovery calls</span><span style="font-size: 12px; font-weight: 600; color: #D6D8DE; border: 1px solid #2E3038; border-radius: 999px; padding: 4px 10px">1 in 8 of the market</span><span style="font-size: 12px; font-weight: 600; color: #D6D8DE; border: 1px solid #2E3038; border-radius: 999px; padding: 4px 10px">$20K–$100K deals</span></div>
+</div><div class="rv lift" style="background: #17181D; border: 1px solid #2E3038; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 13px; font-weight: 600; color: #CCF36B">Ruepoint · Enterprise SaaS</div>
+<div class="d" style="font-size: clamp(56px, 6vw, 76px); font-weight: 800; line-height: 0.9; color: #CCF36B">$200K</div>
+<div class="d" style="font-size: 21px; font-weight: 700">largest deal sourced (ACV)</div>
+<p style="margin: 0; color: #C9CCD3; font-size: 15px; line-height: 1.6">We picked the companies one by one and reached them by email, phone and LinkedIn. That got meetings with four Fortune Global 500 companies: Nestlé, Airbus, Eni and Linde.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px"><span style="font-size: 12px; font-weight: 600; color: #D6D8DE; border: 1px solid #2E3038; border-radius: 999px; padding: 4px 10px">4 Fortune Global 500</span><span style="font-size: 12px; font-weight: 600; color: #D6D8DE; border: 1px solid #2E3038; border-radius: 999px; padding: 4px 10px">Email, phone, LinkedIn</span></div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column">
+<div class="rv rrow" style="display: flex; gap: 32px; flex-wrap: wrap; align-items: baseline; padding: 32px 0; border-top: 1px solid #2E3038">
+<div class="d num" style="width: 250px; white-space: nowrap; font-size: 56px; font-weight: 800; line-height: 1">5 deals</div>
+<div style="flex: 1 1 220px"><div style="font-weight: 600; font-size: 17px">Signed in 5 months</div><div style="font-size: 14px; color: #A7AAB2">CreationsUnlimited · Influencer marketing</div></div>
+<p style="flex: 2 1 360px; margin: 0; color: #D6D8DE; line-height: 1.6">15 meetings in the first month and 110+ leads over five months, which turned into five signed brand deals.</p>
+</div>
+<div class="rv rrow" style="display: flex; gap: 32px; flex-wrap: wrap; align-items: baseline; padding: 32px 0; border-top: 1px solid #2E3038; border-bottom: 1px solid #2E3038">
+<div class="d num" style="width: 250px; white-space: nowrap; font-size: 56px; font-weight: 800; line-height: 1">21 clients</div>
+<div style="flex: 1 1 220px"><div style="font-weight: 600; font-size: 17px">From 65 meetings in a year</div><div style="font-size: 14px; color: #A7AAB2">RuleYourMedia · Video production, our own</div></div>
+<p style="flex: 2 1 360px; margin: 0; color: #D6D8DE; line-height: 1.6">Our own business, where we first tried all this. About 1 in 3 meetings turned into a paying client, all from cold outreach.</p>
+</div>
+</div>
+</div>
+</section>
 
-<!-- CASE STUDIES -->
-<section class="section" id="cases"><div class="container">
-  <div class="section-head">
-    <div class="eyebrow">// Track record</div>
-    <h2>Client examples</h2>
-    <p>A few campaigns I've run end to end - from cold list to booked meeting.</p>
-  </div>
-  <div class="cases">
-    <div class="win case">
-      <div class="win-bar"><span class="lights"><i></i><i></i><i></i></span><span class="win-title">Unit203.case</span></div>
-      <div class="win-body">
-        <span class="tag">Custom dev &amp; CRO</span>
-        <h3>250+ meetings and 600+ leads in 22 months</h3>
-        <p>Working together since 2024 to build consistent lead flow. Multiple $10-12K retainers and trial projects closed straight from outreach.</p>
-        <a class="read" href="https://gamma.app/docs/Case-Study-How-We-Got-26-Meetings-And-50K-In-Pipeline-In-35-Days--9ojnmumaa0kwhdg" target="_blank">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-    </div>
-    <div class="win case">
-      <div class="win-bar"><span class="lights"><i></i><i></i><i></i></span><span class="win-title">CreationsUnlimited.case</span></div>
-      <div class="win-body">
-        <span class="tag">Influencer marketing</span>
-        <h3>5 new brand deals and 110+ leads in 5 months</h3>
-        <p>Found the message-market fit that consistently booked meetings with qualified brands - 15 meetings in the first month alone.</p>
-        <a class="read" href="https://gamma.app/docs/Case-Study-How-We-Got-67-New-Leads-15-Meetings-And-New-Retainers--9sbth26nhmv74y3" target="_blank">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-    </div>
-    <div class="win case">
-      <div class="win-bar"><span class="lights"><i></i><i></i><i></i></span><span class="win-title">Enterprise.case</span></div>
-      <div class="win-body">
-        <span class="tag">Enterprise</span>
-        <h3>€80K/yr agreements and meetings with billion-dollar firms</h3>
-        <p>Booked meetings with the likes of Nestlé, Eni and Trimble. Full campaign statistics inside the write-up.</p>
-        <a class="read" href="https://docs.google.com/document/d/1IHA3cMcGyPUZOFzHTHKh8O2Wj5rbO7sIKcY4hYAU4Rw/" target="_blank">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-    </div>
-    <div class="win case">
-      <div class="win-bar"><span class="lights"><i></i><i></i><i></i></span><span class="win-title">RuleYourMedia.case</span></div>
-      <div class="win-body">
-        <span class="tag">My own business</span>
-        <h3>65 meetings and 21 clients in one year</h3>
-        <p>I built and grew a boutique video business entirely on cold outbound - the same system I run for clients now.</p>
-        <a class="read" href="https://gamma.app/docs/Case-Study-65-Meetings-And-21-Clients-In-1-Year-Growing-A-Boutiqu-d41lansjodjb2h1" target="_blank">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-    </div>
-  </div>
-</div></section>
+<!-- HOW IT WORKS -->
+<section id="how" class="sec">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 56px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px">
+<span class="eb">The process</span>
+<h2 class="d h2" style="max-width: 860px">Here's what we do <span class="hl">to get each meeting.</span></h2>
+<p class="lead">Six steps, start to finish. We do all of them, every week.</p>
+</div>
 
-<!-- ABOUT -->
-<section class="section" id="about"><div class="container">
-  <div class="win about">
-    <div class="win-bar"><span class="lights"><i></i><i></i><i></i></span><span class="win-title">About - OutboundApex</span></div>
-    <div class="win-body">
-      <div class="about-grid">
-        <div class="about-left">
-          <div class="avatar"><img src="data:image/jpeg;base64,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" alt="Mark"></div>
-          <div>
-            <div class="nm">Mark</div>
-            <div class="rl">Performance-based SDR · OutboundApex</div>
-          </div>
-          <span class="loc-chip"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Vilnius, Lithuania</span>
-        </div>
-        <div class="about-right">
-          <p>I've spent 4 years learning about cold outbound end to end - the infrastructure, listbuilding, scripts and positioning that works - for 8+ verticals.</p>
-          <p>When you work with me, you get access to up-to-date industry knowledge and you're not handed to an account manager or a junior. <b>Every domain, list, script and reply is set up and operated by me.</b> I work on performance, which ensures you are never at risk of going in the red.</p>
-          <div class="links">
-            <a href="#call" class="btn btn-primary">Book a call</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div></section>
+<!-- flow overview -->
+<div class="rv" style="background: #fff; border: 1px solid #E4E4DF; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 22px">
+<div class="tag">The steps in short</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 14px">
+<div class="node"><span class="nn">1</span>Set up sending that stays out of spam</div>
+<div class="node"><span class="nn">2</span>Agree who you sell to</div>
+<div class="node"><span class="nn">3</span>Split them into 3 to 5 groups</div>
+<div class="node"><span class="nn">4</span>Find the right people</div>
+<div class="node"><span class="nn">5</span>Find and check their emails</div>
+<div class="node"><span class="nn">6</span>AI researches each company</div>
+<div class="node"><span class="nn">7</span>A person answers every reply</div>
+<div class="node last" style="background: #0F0F12; color: #fff; border-color: #0F0F12"><span class="nn" style="background: #CCF36B">✓</span>Meeting on your calendar, with notes</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; border: 1.5px dashed #B9D85A; background: #F6FCE4; border-radius: 12px; padding: 12px 16px; font-size: 14px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F0F12" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex: none"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg>
+<span><b>Every week:</b> we check what booked meetings. That gets more emails. What didn't gets rewritten or dropped.</span>
+</div>
+</div>
 
-<!-- SERVICES / VALUE-ADDS -->
-<section class="section" id="services"><div class="container">
-  <div class="section-head">
-    <div class="eyebrow">// SDR-as-a-service</div>
-    <h2>Everything an outbound team does - run by one operator</h2>
-    <p>The full stack that turns a cold list into meetings on your calendar. No piece is outsourced or templated.</p>
-  </div>
-  <div class="widgets">
-    <div class="widget">
-      <div class="ico g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-      <h3>Deliverability infrastructure</h3>
-      <p>Separate sending domains, SPF/DKIM/DMARC, warmup and inbox rotation - so you land in the primary inbox at volume and your main domain stays clean.</p>
-    </div>
-    <div class="widget">
-      <div class="ico g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
-      <h3>High-volume prospecting</h3>
-      <p>Verified, ICP-matched lists pulled from industry directories and databases - 3,000-5,000 of the right people reached every month, not generic exports.</p>
-    </div>
-    <div class="widget">
-      <div class="ico g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/></svg></div>
-      <h3>Scriptwriting &amp; messaging</h3>
-      <p>Multiple cold email angles written around your offer and case studies, then A/B tested until the replies come in. No spun templates.</p>
-    </div>
-    <div class="widget">
-      <div class="ico g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg></div>
-      <h3>Reply handling &amp; booking</h3>
-      <p>Every interested reply worked within minutes - by email and phone - until it's a no or a meeting on your calendar. I chase no-shows too.</p>
-    </div>
-    <div class="widget">
-      <div class="ico g5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
-      <h3>Offer optimization</h3>
-      <p>Selling to cold strangers isn't selling to referrals. I sharpen your offer and positioning so it converts people who've never heard of you.</p>
-    </div>
-    <div class="widget">
-      <div class="ico g6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
-      <h3>A direct line, not a queue</h3>
-      <p>You work directly with me, not a ticketing system. Weekly reports on all things that happened, 1:1 Slack access, and a senior operator who actually does consistent outbound for you.</p>
-    </div>
-  </div>
-</div></section>
+<!-- step 4 -->
+<div class="rv step">
+<div class="stxt">
+<div class="snum d">01</div>
+<h3 class="d sh">Emails that land in the inbox, not spam</h3>
+<p class="sp">This is where most cold email quietly fails. Blocklists got far better at spotting cold email this year, including Validity's new Heatwave list, built specifically to catch it. They all look for the same handful of patterns, so we build our setup to avoid every one of them and check each domain against the major lists daily.</p>
+<div class="sl"><div class="chk">✓ <span>Your company domain never sends a cold email</span></div><div class="chk">✓ <span>Built to avoid what blocklists look for</span></div><div class="chk">✓ <span>Daily checks against the major blocklists</span></div><div class="chk">✓ <span>Problems fixed before they cost you replies</span></div></div>
+</div>
+<div class="sart">
+<div class="tag" style="margin-bottom: 14px">What every setup includes</div>
+<div style="display: flex; flex-direction: column; font-size: 15px">
+<div class="spec"><span>Your company domain</span><b>Never sends cold email</b></div>
+<div class="spec"><span>Authentication</span><b>SPF · DKIM · DMARC, aligned</b></div>
+<div class="spec"><span>What blocklists look for</span><b>Avoided</b></div>
+<div class="spec"><span>Blocklist monitoring</span><b>Spamhaus, Validity and more, daily</b></div>
+<div class="spec"><span>Inbox placement tests</span><b>Every week</b></div>
+<div class="spec"><span>Bounces and complaints</span><b>Monitored daily</b></div>
+<div class="spec" style="border: 0"><span>Average inbox placement</span><b style="background: #CCF36B; padding: 0 8px; border-radius: 4px">95%+</b></div>
+</div>
+</div>
+</div>
 
-<!-- OFFER -->
-<section class="section" id="offer"><div class="container">
-  <div class="section-head">
-    <div class="eyebrow">// The deal</div>
-    <h2>Performance-based, by design</h2>
-    <p>A small fixed cost to run the system, then you pay for real meetings. If you don't get any meetings - you get back the fixed cost you paid.</p>
-  </div>
-  <div class="win offer">
-    <div class="win-bar"><span class="lights"><i></i><i></i><i></i></span><span class="win-title">The offer</span></div>
-    <div class="win-body">
-      <div class="offer-row">
-        <div class="offer-price locked">Fixed<span class="per">tech fee</span></div>
-        <div class="offer-txt"><h4>Tech fee</h4><p>Domains, inboxes, lists, sending tools and management - the only fixed cost. Less than the tooling alone would run you.</p></div>
-      </div>
-      <div class="offer-row">
-        <div class="offer-price locked">Per meeting<span class="per">that shows up</span></div>
-        <div class="offer-txt"><h4>Per qualified meeting that shows up</h4><p>You pay only for target-fit meetings that actually attend. If it's not your ICP or it no-shows for good, it doesn't count.</p></div>
-      </div>
-      <div class="offer-row">
-        <div class="offer-price guar">30-day<br>guarantee</div>
-        <div class="offer-txt"><h4>No meeting booked? Your tech fee comes back.</h4><p>If I don't book a single qualified meeting in your first 30 days, the tech fee is refunded in full. The risk sits with me.</p></div>
-      </div>
-      <div class="offer-foot">
-        <span class="note">Numbers are scoped to your volume and ICP - I'll walk you through them on the call · month-to-month, cancel anytime with 7 days' notice</span>
-        <a href="#call" class="btn btn-primary">Get my pricing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-    </div>
-  </div>
-</div></section>
+<!-- step 1 -->
+<div class="rv step">
+<div class="stxt">
+<div class="snum d">02</div>
+<h3 class="d sh">Split your market into small groups</h3>
+<p class="sp">One message to one big list is how you get ignored. We split your market into 3 to 5 groups, each with its own buyer, problem and message, so the email someone gets actually fits their situation.</p>
+<div class="sl"><div class="chk">✓ <span>Grouped by company size, business model, the software they use and job title</span></div><div class="chk">✓ <span>Each group gets its own message and its own proof</span></div><div class="chk">✓ <span>In week one we see which groups reply, then send more to those</span></div></div>
+</div>
+<div class="sart">
+<div class="tag" style="margin-bottom: 14px">Example: how we'd split the market for a finance software company</div>
+<div style="overflow-x: auto"><table style="width: 100%; min-width: 460px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; font-size: 12px; color: #5B5E66"><th style="padding: 0 10px 10px 0; font-weight: 600">Group</th><th style="padding: 0 10px 10px 0; font-weight: 600">Who we contact</th><th style="padding: 0 0 10px 0; font-weight: 600">What we write about</th></tr></thead>
+<tbody>
+<tr><td class="tc"><b>A</b> · SaaS, 200–1,000 staff</td><td class="tc">CFO</td><td class="tc">A faster close without new hires</td></tr>
+<tr><td class="tc"><b>B</b> · PE-backed companies</td><td class="tc">VP Finance</td><td class="tc">Board-ready reporting in days</td></tr>
+<tr><td class="tc"><b>C</b> · Multi-entity, on NetSuite</td><td class="tc">Group Financial Controller</td><td class="tc">Intercompany work, automated</td></tr>
+<tr><td class="tc" style="border: 0"><b>D</b> · Fast-growing scale-ups</td><td class="tc" style="border: 0">Head of Finance Ops</td><td class="tc" style="border: 0">Processes that scale past spreadsheets</td></tr>
+</tbody></table></div>
+</div>
+</div>
 
-<!-- PROCESS -->
-<section class="section" id="process"><div class="container">
-  <div class="section-head">
-    <div class="eyebrow">// How it runs</div>
-    <h2>From onboarding to booked meeting</h2>
-    <p>The same sequence on every engagement - adjusted to your ICP, not rebuilt from scratch.</p>
-  </div>
-  <div class="proc">
-    <div class="proc-phase">
-      <div class="proc-tag">Setup · week 1</div>
-      <div class="proc-node"><div class="n">01</div><h3>Onboarding</h3><p>ICP research, offer positioning, case-study analysis.</p></div>
-      <div class="proc-node"><div class="n">02</div><h3>Infrastructure &amp; lists</h3><p>Domains, inboxes, warmup and verified prospect lists.</p></div>
-    </div>
-    <div class="proc-phase">
-      <div class="proc-tag">Launch · week 2+</div>
-      <div class="proc-node"><div class="n">03</div><h3>Campaigns crafted</h3><p>Multiple angles and A/B tests - you approve before sending.</p></div>
-      <div class="proc-node"><div class="n">04</div><h3>Sending &amp; follow-up</h3><p>Daily inbox management, CRM tracking, warm calls.</p></div>
-    </div>
-    <div class="proc-phase">
-      <div class="proc-tag">Optimize · week 3+</div>
-      <div class="proc-node"><div class="n">05</div><h3>Analyze &amp; split test</h3><p>Cut losers, scale winners, test new variations.</p></div>
-      <div class="proc-node"><div class="n">06</div><h3>Scale &amp; maintain</h3><p>Domain health, deliverability, growing volume.</p></div>
-    </div>
-    <div class="proc-phase">
-      <div class="proc-tag">Deliver</div>
-      <div class="proc-node final"><div class="n"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5fd08a" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Meetings on your calendar</h3><p>Qualified, showed-up prospects ready for you to close.</p></div>
-    </div>
-  </div>
-</div></section>
+<!-- step 2 -->
+<div class="rv step">
+<div class="stxt">
+<div class="snum d">03</div>
+<h3 class="d sh">Find the people who actually decide</h3>
+<p class="sp">Emailing one job title per company and hoping it lands rarely works. We find who makes the call, who owns the budget and who deals with the problem every day, then verify each of them across several data providers.</p>
+<div class="sl"><div class="chk">✓ <span>Accounts filtered by size, region, industry and tech stack</span></div><div class="chk">✓ <span>People sorted by their part in the decision</span></div><div class="chk">✓ <span>Your clients, open deals and past contacts left out</span></div></div>
+</div>
+<div class="sart" style="display: flex; flex-direction: column; gap: 0">
+<div class="tag" style="margin-bottom: 14px">How one group's list gets built</div>
+<div class="fbox"><b>Account list</b><span>Companies that match the group on size, region, industry and software</span></div>
+<div class="farr" aria-hidden="true">↓</div>
+<div class="fbox"><b>Buying-role mapping</b><span>Decision-maker, budget owner and day-to-day user</span></div>
+<div class="farr" aria-hidden="true">↓</div>
+<div class="fbox"><b>Find their emails</b><span>We check one data provider after another until we find the right person and email</span></div>
+<div class="farr" aria-hidden="true">↓</div>
+<div class="fbox"><b>Check and clean</b><span>Every address checked; clients, deals and past contacts removed</span></div>
+<div class="farr" aria-hidden="true">↓</div>
+<div class="fbox" style="background: #0F0F12; color: #fff; border-color: #0F0F12"><b>Final list</b><span style="color: #C9CCD3">Built for this group only, never reused for another client</span></div>
+</div>
+</div>
 
-<!-- CALCULATOR -->
-<section class="section" id="calculator"><div class="container">
-  <div class="section-head">
-    <div class="eyebrow">// Model it yourself</div>
-    <h2>Outbound pipeline calculator</h2>
-    <p>Adjust the variables to match your scenario and see what a realistic campaign produces.</p>
-  </div>
-  <div class="calc-grid">
-    <div>
-      <div class="panel">
-        <div class="panel-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z"/></svg><span>Campaign inputs</span></div>
-        <div class="sg"><div class="srow"><span class="slabel">Contacts reached per day</span><span class="sval" id="v-epd">200</span></div><div class="strack"><div class="sfill" id="f-epd"></div></div><input type="range" id="s-epd" min="50" max="1000" step="10" value="200"><div class="sbounds"><span>50</span><span>1,000</span></div></div>
-        <div class="sg"><div class="srow"><span class="slabel">Campaign duration</span><span class="sval" id="v-dur">60 days</span></div><div class="strack"><div class="sfill" id="f-dur"></div></div><input type="range" id="s-dur" min="14" max="90" step="1" value="60"><div class="sbounds"><span>14 days</span><span>90 days</span></div></div>
-        <div class="sg"><div class="srow"><span class="slabel">Avg. sales cycle</span><span class="sval" id="v-sc">3 weeks</span></div><div class="strack"><div class="sfill" id="f-sc"></div></div><input type="range" id="s-sc" min="1" max="24" step="1" value="3"><div class="sbounds"><span>1 week</span><span>24 weeks</span></div></div>
-        <div class="sg"><div class="srow"><span class="slabel">Deal value (monthly)</span><span class="sval" id="v-dv">€3,000</span></div><div class="strack"><div class="sfill" id="f-dv"></div></div><input type="range" id="s-dv" min="500" max="10000" step="250" value="3000"><div class="sbounds"><span>€500</span><span>€10,000</span></div></div>
-      </div>
-      <div class="panel">
-        <div class="panel-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>Funnel rates</span></div>
-        <div class="sg"><div class="srow"><span class="slabel">Reply rate</span><span class="sval" id="v-rr">1.2%</span></div><div class="strack"><div class="sfill" id="f-rr"></div></div><input type="range" id="s-rr" min="0.5" max="8" step="0.1" value="1.2"><div class="sbounds"><span>0.5%</span><span>8%</span></div></div>
-        <div class="sg"><div class="srow"><span class="slabel">Positive reply %</span><span class="sval" id="v-pr">35%</span></div><div class="strack"><div class="sfill" id="f-pr"></div></div><input type="range" id="s-pr" min="10" max="70" step="1" value="35"><div class="sbounds"><span>10%</span><span>70%</span></div></div>
-        <div class="sg"><div class="srow"><span class="slabel">Reply to booked call</span><span class="sval" id="v-br">45%</span></div><div class="strack"><div class="sfill" id="f-br"></div></div><input type="range" id="s-br" min="20" max="80" step="5" value="45"><div class="sbounds"><span>20%</span><span>80%</span></div></div>
-        <div class="sg"><div class="srow"><span class="slabel">Show rate</span><span class="sval" id="v-sr">65%</span></div><div class="strack"><div class="sfill" id="f-sr"></div></div><input type="range" id="s-sr" min="40" max="95" step="5" value="65"><div class="sbounds"><span>40%</span><span>95%</span></div></div>
-        <div class="sg"><div class="srow"><span class="slabel">Close rate</span><span class="sval" id="v-cr">20%</span></div><div class="strack"><div class="sfill" id="f-cr"></div></div><input type="range" id="s-cr" min="10" max="50" step="5" value="20"><div class="sbounds"><span>10%</span><span>50%</span></div></div>
-      </div>
-    </div>
-    <div class="right-col">
-      <div class="metric-hero"><div class="m-label">Clients signed within campaign</div><div class="m-value" id="out-closed">2</div><div class="m-sub" id="out-sub">Within 60 days (with 3-week sales cycle)</div></div>
-      <div class="metric-grid"><div class="metric-card"><div class="m-label">Monthly revenue</div><div class="m-value" id="out-rev">€6,000</div></div><div class="metric-card"><div class="m-label">Contacts reached</div><div class="m-value" id="out-sent">12,000</div></div></div>
-      <div class="info-banner pipeline" id="pipeline-banner" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span id="pipeline-text"></span></div>
-      <div class="info-banner warning" id="warning-banner" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01"/></svg><span id="warning-text"></span></div>
-      <div class="funnel-card"><div class="panel-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg><span>Funnel breakdown</span></div><div class="funnel-flow" id="funnel-flow"></div></div>
-      <div class="summary-card" id="summary-text"></div>
-      <a href="https://calendly.com/outboundapex/15min" target="_blank" class="calc-cta">Book a call to get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-    </div>
-  </div>
-</div></section>
+<!-- step 3 -->
+<div class="rv step">
+<div class="stxt">
+<div class="snum d">04</div>
+<h3 class="d sh">Write every email about a real problem they have</h3>
+<p class="sp">Before anyone gets an email, AI researches their company: what they sell, how they price it, where they operate and how they're set up. From that we pick out one specific problem they likely have that you solve, and write the email around it. No fake compliments, no "came across your profile".</p>
+<div class="sl"><div class="chk">✓ <span>Every company researched individually with AI</span></div><div class="chk">✓ <span>One specific problem per prospect, tied to what you solve</span></div><div class="chk">✓ <span>Checked against our rules before it goes out</span></div><div class="chk">✓ <span>Ends with an easy question</span></div><div class="chk">✓ <span>Small wording changes, so no two emails are the same</span></div></div>
+</div>
+<div class="sart" style="display: flex; flex-direction: column; gap: 14px">
+<div class="tag">Example first email, group C</div>
+<div style="background: #F7F7F5; border-radius: 12px; padding: 20px; font-size: 15px; line-height: 1.65; display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 13px; color: #5B5E66; border-bottom: 1px solid #E4E4DF; padding-bottom: 10px">Subject: <span style="color: #0F0F12">[Company] in three currencies</span></div>
+<div>Hi [Name],</div>
+<div><span class="ann">1</span> Looks like [Company] bills customers in the UK, US and Germany, with usage-based pricing on the Pro plan.</div>
+<div><span class="ann">2</span> That mix usually means revenue and intercompany entries get reconciled by hand every month, which is where most closes slow down.</div>
+<div><span class="ann">3</span> We automated exactly that for [similar company] and took a week off their close.</div>
+<div><span class="ann">4</span> Open to a quick look at how yours runs today?</div>
+<div>[Sender]</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; font-size: 13px; color: #5B5E66">
+<div><span class="ann">1</span> Detail found by researching them</div><div><span class="ann">2</span> The problem that detail creates</div><div><span class="ann">3</span> Proof from the same niche</div><div><span class="ann">4</span> Easy yes/no question</div>
+</div>
+</div>
+</div>
+
+<!-- step 5 -->
+<div class="rv step">
+<div class="stxt">
+<div class="snum d">05</div>
+<h3 class="d sh">Every reply handled by a person, in minutes</h3>
+<p class="sp">No auto-responders. Replies are read, sorted and answered by hand during business hours. Interested prospects get times straight away, and everything else gets the right next step instead of going cold.</p>
+<div class="sl"><div class="chk">✓ <span>Email and phone follow-up on warm replies</span></div><div class="chk">✓ <span>Reminders before every meeting</span></div><div class="chk">✓ <span>No-shows chased and rebooked</span></div></div>
+</div>
+<div class="sart">
+<div class="tag" style="margin-bottom: 14px">What happens to each reply</div>
+<div style="display: flex; flex-direction: column; font-size: 14px">
+<div class="rt"><span class="rq">"Interested"</span><span>Times proposed within minutes, meeting booked, brief sent to you</span></div>
+<div class="rt"><span class="rq">"Send more info"</span><span>Short answer and a relevant case study, then a time</span></div>
+<div class="rt"><span class="rq">"Not right now"</span><span>Follow-up scheduled for when the timing fits</span></div>
+<div class="rt"><span class="rq">"Talk to my colleague"</span><span>New contact added, with the referral as the opener</span></div>
+<div class="rt"><span class="rq">Out of office</span><span>Paused and re-sent on their return date</span></div>
+<div class="rt" style="border: 0"><span class="rq">"Not interested"</span><span>Removed and suppressed for good</span></div>
+</div>
+</div>
+</div>
+
+<!-- step 6 -->
+<div class="rv step">
+<div class="stxt">
+<div class="snum d">06</div>
+<h3 class="d sh">Check every week, send more of what works</h3>
+<p class="sp">Every week we look at which groups and messages got interested replies and meetings. Opens don't count. What works gets more volume; what doesn't gets rewritten or cut. You see all of it in the weekly report.</p>
+<div class="sl"><div class="chk">✓ <span>We count interested replies and meetings, not opens</span></div><div class="chk">✓ <span>New messages tested against the best one so far</span></div><div class="chk">✓ <span>Weekly report plus a shared Slack channel</span></div></div>
+</div>
+<div class="sart">
+<div class="tag" style="margin-bottom: 14px">Example weekly report, interested reply rate by group</div>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 14px">
+<div class="bar"><span class="bl">C · Multi-entity</span><div class="bt"><div style="width: 92%; background: #CCF36B"></div></div><span class="bv">2.4%</span><span class="ba" style="background: #0F0F12; color: #fff">Send more</span></div>
+<div class="bar"><span class="bl">A · Mid-size SaaS</span><div class="bt"><div style="width: 62%; background: #CCF36B"></div></div><span class="bv">1.6%</span><span class="ba">Keep</span></div>
+<div class="bar"><span class="bl">B · PE-backed</span><div class="bt"><div style="width: 38%; background: #D9D9D3"></div></div><span class="bv">1.0%</span><span class="ba">New message</span></div>
+<div class="bar"><span class="bl">D · Scale-ups</span><div class="bt"><div style="width: 12%; background: #D9D9D3"></div></div><span class="bv">0.3%</span><span class="ba">Stop</span></div>
+</div>
+<div style="font-size: 12px; color: #5B5E66; margin-top: 16px">Illustrative figures.</div>
+</div>
+</div>
+
+<!-- timeline -->
+<div class="rv" style="background: #fff; border: 1px solid #E4E4DF; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div class="tag">Your timeline</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<div class="gr" style="flex: 1 1 200px; background: #F7F7F5; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; font-weight: 600; color: #5B5E66">Day 1</div><div style="font-weight: 600">Strategy call</div><div style="font-size: 14px; color: #5B5E66">Who you sell to, the groups, market size and the numbers</div></div>
+<div class="gr" style="flex: 2 1 260px; background: #ECECE8; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; font-weight: 600; color: #5B5E66">Weeks 1–2</div><div style="font-weight: 600">Setup</div><div style="font-size: 14px; color: #5B5E66">Sending setup goes live, lists get built, emails get written</div></div>
+<div class="gr" style="flex: 3 1 300px; background: #CCF36B; border-radius: 10px; padding: 16px 18px"><div style="font-size: 13px; font-weight: 600; color: #3A4220">Week 3 onward</div><div style="font-weight: 600">Live</div><div style="font-size: 14px; color: #3A4220">Emails go out, replies get answered, meetings land on your calendar</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FIT -->
+<section id="fit" class="sec">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 40px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px"><span class="eb">Who it's for</span>
+<h2 class="d h2" style="max-width: 780px">Who this works for, <span class="hl">and who it doesn't.</span></h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+<div class="rv" style="background: #fff; border: 1px solid #E4E4DF; border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<div class="d" style="font-size: 24px; font-weight: 700">A good fit</div>
+<div class="chk"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="11" cy="11" r="11" fill="#CCF36B"></circle><path d="m6.5 11.5 3 3 6-6" fill="none" stroke="#0F0F12" stroke-width="2"></path></svg><span>B2B, with deals worth $30K+ a year</span></div>
+<div class="chk"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="11" cy="11" r="11" fill="#CCF36B"></circle><path d="m6.5 11.5 3 3 6-6" fill="none" stroke="#0F0F12" stroke-width="2"></path></svg><span>A buyer you can describe by title and company type</span></div>
+<div class="chk"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="11" cy="11" r="11" fill="#CCF36B"></circle><path d="m6.5 11.5 3 3 6-6" fill="none" stroke="#0F0F12" stroke-width="2"></path></svg><span>Case studies or results we can use as proof</span></div>
+<div class="chk"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="11" cy="11" r="11" fill="#CCF36B"></circle><path d="m6.5 11.5 3 3 6-6" fill="none" stroke="#0F0F12" stroke-width="2"></path></svg><span>Someone ready to take 10+ sales calls a month</span></div>
+</div>
+<div class="rv" style="border: 1px solid #D9D9D3; border-radius: 16px; padding: 30px; display: flex; flex-direction: column; gap: 14px">
+<div class="d" style="font-size: 24px; font-weight: 700">Not a fit</div>
+<div class="chk"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="11" cy="11" r="10.25" fill="none" stroke="#9A9DA5" stroke-width="1.5"></circle><path d="m7.5 7.5 7 7m0-7-7 7" stroke="#9A9DA5" stroke-width="1.5"></path></svg><span>Deals under ~$10K a year, where per-meeting pricing doesn't add up</span></div>
+<div class="chk"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="11" cy="11" r="10.25" fill="none" stroke="#9A9DA5" stroke-width="1.5"></circle><path d="m7.5 7.5 7 7m0-7-7 7" stroke="#9A9DA5" stroke-width="1.5"></path></svg><span>B2C or local consumer services</span></div>
+<div class="chk"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="11" cy="11" r="10.25" fill="none" stroke="#9A9DA5" stroke-width="1.5"></circle><path d="m7.5 7.5 7 7m0-7-7 7" stroke="#9A9DA5" stroke-width="1.5"></path></svg><span>No case studies or results to show yet</span></div>
+<div class="chk"><svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="11" cy="11" r="10.25" fill="none" stroke="#9A9DA5" stroke-width="1.5"></circle><path d="m7.5 7.5 7 7m0-7-7 7" stroke="#9A9DA5" stroke-width="1.5"></path></svg><span>No one available to take the calls</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="sec" style="background: #fff; border-top: 1px solid #E4E4DF; border-bottom: 1px solid #E4E4DF">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
+<span class="eb" style="align-self: center">Pricing</span>
+<h2 class="d h2" style="max-width: 780px">A monthly fee, plus a fee <span class="hl">for each meeting that happens.</span></h2>
+<p class="lead">Exact numbers depend on your market and deal size, so we set them together on the first call.</p>
+</div>
+<div style="display: flex; align-items: stretch; gap: 16px; flex-wrap: wrap">
+<div class="rv lift" style="flex: 1 1 260px; border: 1px solid #D9D9D3; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><div class="tag">Part one</div><div class="d" style="font-size: 28px; font-weight: 700">Monthly fee</div><p style="margin: 0; color: #5B5E66; font-size: 15px; line-height: 1.6">Pays for the domains, inboxes, data and sending tools. You'd pay for these anyway if you ran cold email yourself.</p></div>
+<div class="d" style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; padding: 0 4px" aria-hidden="true">+</div>
+<div class="rv lift" style="flex: 1 1 260px; border: 1px solid #D9D9D3; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><div class="tag">Part two</div><div class="d" style="font-size: 28px; font-weight: 700">Fee per meeting</div><p style="margin: 0; color: #5B5E66; font-size: 15px; line-height: 1.6">Only charged when the person matches what we agreed and shows up.</p></div>
+<div class="d" style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; padding: 0 4px" aria-hidden="true">=</div>
+<div class="rv lift" style="flex: 1 1 260px; background: #0F0F12; color: #fff; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 10px"><div style="font-size: 13px; font-weight: 600; color: #A7AAB2">What you're paying for</div><div class="d" style="font-size: 28px; font-weight: 700; color: #CCF36B">Meetings that happen</div><p style="margin: 0; color: #D6D8DE; font-size: 15px; line-height: 1.6">Not emails sent, opens or replies that go nowhere.</p></div>
+</div>
+
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px">
+<h3 class="d" style="margin: 0; font-size: 30px; font-weight: 700">Compared with building it in-house</h3>
+<div style="overflow-x: auto; border: 1px solid #D9D9D3; border-radius: 16px">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 15px">
+<thead><tr style="text-align: left"><th style="padding: 18px 22px; width: 24%"></th><th class="d" style="padding: 18px 22px; font-size: 18px">Hiring an SDR team</th><th class="d" style="padding: 18px 22px; font-size: 18px; background: #0F0F12; color: #CCF36B">Apex</th></tr></thead>
+<tbody>
+<tr><td class="cm">People</td><td class="cv">An SDR to book, an AE or founder time to close, a manager to coach</td><td class="cx">We run it; you take the calls</td></tr>
+<tr><td class="cm">First-year cost</td><td class="cv">$100K–$150K+ for one SDR, fully loaded</td><td class="cx">Monthly fee + a fee per meeting that shows up</td></tr>
+<tr><td class="cm">Time to first meetings</td><td class="cv">~3 months of ramp, 5+ to full output</td><td class="cx">About 3 weeks</td></tr>
+<tr><td class="cm">Data, tools, domains</td><td class="cv">Extra, roughly $1K a month per seat</td><td class="cx">Included in the monthly fee</td></tr>
+<tr><td class="cm">Turnover</td><td class="cv">Average SDR stays 14–18 months, then you rehire</td><td class="cx">The setup and the emails stay in place</td></tr>
+<tr><td class="cm" style="border: 0">If it doesn't work</td><td class="cv" style="border: 0">Salaries are paid either way</td><td class="cx" style="border: 0">You've paid for the setup, not for meetings that never happened</td></tr>
+</tbody>
+</table>
+</div>
+<div style="font-size: 12px; color: #5B5E66">In-house figures: 2025–26 industry benchmarks for US SDRs.</div>
+</div>
+
+<div style="display: flex; gap: 16px; flex-wrap: wrap">
+<div class="rv lift" style="flex: 1 1 340px; background: #F7F7F5; border-radius: 16px; padding: 24px 28px; display: flex; gap: 18px; align-items: flex-start"><span style="background: #0F0F12; color: #fff; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 600; flex: none">Add-on</span><div><div style="font-weight: 600; font-size: 17px">LinkedIn outreach</div><div style="font-size: 14px; color: #5B5E66; line-height: 1.55">We reach the same buyers on LinkedIn: a connection request, then a researched message once they accept.</div></div></div>
+<div class="rv lift" style="flex: 1 1 340px; background: #F7F7F5; border-radius: 16px; padding: 24px 28px; display: flex; gap: 18px; align-items: flex-start"><span style="background: #0F0F12; color: #fff; border-radius: 999px; padding: 3px 12px; font-size: 12px; font-weight: 600; flex: none">Add-on</span><div><div style="font-weight: 600; font-size: 17px">Cold calling</div><div style="font-size: 14px; color: #5B5E66; line-height: 1.55">We call your buyers as well, and call every interested reply, so fewer warm leads slip away.</div></div></div>
+</div>
+<div class="rv" style="display: flex; justify-content: center"><a href="#book" class="btn">Book a 30-min call <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#CCF36B" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></a></div>
+</div>
+</section>
 
 <!-- FAQ -->
-<section class="section" id="faq"><div class="container">
-  <div class="section-head">
-    <div class="eyebrow">// Questions</div>
-    <h2>Things people ask before booking</h2>
-  </div>
-  <div class="faq-list">
-    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What if the meetings aren't qualified?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div class="faq-a"><p>We agree your ICP before anything launches. If a meeting doesn't match those criteria, it doesn't count toward your bill. I refine targeting continuously based on your feedback.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">How long until I see results?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div class="faq-a"><p>Week one is setup. Sending starts in week two, and first qualified replies usually land within the first two weeks. Booked meetings typically start in weeks three to four, depending on your industry and sales cycle.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What's the commitment?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div class="faq-a"><p>Month-to-month, no long contract. Some clients start with a 60-day pilot to test the fit. Either way, you can stop with 7 days' notice.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">What's the guarantee?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div class="faq-a"><p>If I don't book a single qualified meeting in your first 30 days, your tech fee is refunded in full. I take on the risk so you don't have to.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="this.parentElement.classList.toggle('open')">Will this hurt my domain reputation?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div><div class="faq-a"><p>No. Sending runs on separate domains that aren't connected to your main company domain, so your brand and primary inbox stay protected.</p></div></div>
-  </div>
-</div></section>
+<section id="faq" class="sec">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px">
+<span class="eb">FAQ</span>
+<h2 class="d h2">Questions people ask <span class="hl">on the first call.</span></h2>
+<p class="lead" style="font-size: 16px">Anything else? Ask on the call, or email <a href="mailto:mark@outboundapex.com">mark@outboundapex.com</a></p>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #0F0F12">
+<div class="rv" style="border-bottom: 1px solid #D9D9D3">
+<button type="button" class="q qo" data-faq="0" aria-expanded="true" style="width: 100%; min-height: 76px; padding: 22px 0; background: none; border: 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left"><span class="d" style="font-size: 21px; font-weight: 700">What counts as a qualified meeting?</span><span class="pl" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#CCF36B"></circle><path d="M15 9v12M9 15h12" stroke="#0F0F12" stroke-width="2"></path></svg></span></button>
+<div class="acc open"><div><p style="margin: 0; padding: 0 56px 26px 0; color: #5B5E66; font-size: 16px; line-height: 1.65">A meeting with a decision-maker at a company that fits criteria we agree in writing before launch: title, company size, industry and region. They have to show up. If it doesn't match, you don't pay for it.</p></div></div>
+</div>
+<div class="rv" style="border-bottom: 1px solid #D9D9D3">
+<button type="button" class="q" data-faq="1" aria-expanded="false" style="width: 100%; min-height: 76px; padding: 22px 0; background: none; border: 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left"><span class="d" style="font-size: 21px; font-weight: 700">How soon will we get meetings?</span><span class="pl" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#CCF36B"></circle><path d="M15 9v12M9 15h12" stroke="#0F0F12" stroke-width="2"></path></svg></span></button>
+<div class="acc"><div><p style="margin: 0; padding: 0 56px 26px 0; color: #5B5E66; font-size: 16px; line-height: 1.65">Setup takes about two weeks: the sending setup, the lists and the emails. First qualified replies usually come within two weeks of launch, and most campaigns book their first meetings in weeks 3–4.</p></div></div>
+</div>
+<div class="rv" style="border-bottom: 1px solid #D9D9D3">
+<button type="button" class="q" data-faq="2" aria-expanded="false" style="width: 100%; min-height: 76px; padding: 22px 0; background: none; border: 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left"><span class="d" style="font-size: 21px; font-weight: 700">Will this get our domains blocklisted?</span><span class="pl" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#CCF36B"></circle><path d="M15 9v12M9 15h12" stroke="#0F0F12" stroke-width="2"></path></svg></span></button>
+<div class="acc"><div><p style="margin: 0; padding: 0 56px 26px 0; color: #5B5E66; font-size: 16px; line-height: 1.65">Your company domain never sends a cold email, so it's never at risk. The domains we send from are where we put the most work: built to avoid what Spamhaus, Heatwave and other blocklists look for, checked every day, and swapped out before a problem ever reaches your results.</p></div></div>
+</div>
+<div class="rv" style="border-bottom: 1px solid #D9D9D3">
+<button type="button" class="q" data-faq="3" aria-expanded="false" style="width: 100%; min-height: 76px; padding: 22px 0; background: none; border: 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left"><span class="d" style="font-size: 21px; font-weight: 700">How is this different from an agency retainer?</span><span class="pl" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#CCF36B"></circle><path d="M15 9v12M9 15h12" stroke="#0F0F12" stroke-width="2"></path></svg></span></button>
+<div class="acc"><div><p style="margin: 0; padding: 0 56px 26px 0; color: #5B5E66; font-size: 16px; line-height: 1.65">Retainers get paid whether meetings happen or not, and accounts often get handed to juniors. Here most of the fee depends on meetings that attend, and the person on your first call runs the campaign.</p></div></div>
+</div>
+<div class="rv" style="border-bottom: 1px solid #D9D9D3">
+<button type="button" class="q" data-faq="4" aria-expanded="false" style="width: 100%; min-height: 76px; padding: 22px 0; background: none; border: 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left"><span class="d" style="font-size: 21px; font-weight: 700">Why not hire an SDR instead?</span><span class="pl" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#CCF36B"></circle><path d="M15 9v12M9 15h12" stroke="#0F0F12" stroke-width="2"></path></svg></span></button>
+<div class="acc"><div><p style="margin: 0; padding: 0 56px 26px 0; color: #5B5E66; font-size: 16px; line-height: 1.65">Building it in-house means an SDR who needs around three months to book their first qualified meetings, an AE or founder time to close, a manager to coach them, and the same domains, data and tools on top. That's often $100K+ a year before you know whether the market responds. With Apex you pay for the setup you'd need anyway, plus a fee only when meetings happen.</p></div></div>
+</div>
+<div class="rv" style="border-bottom: 1px solid #D9D9D3">
+<button type="button" class="q" data-faq="5" aria-expanded="false" style="width: 100%; min-height: 76px; padding: 22px 0; background: none; border: 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left"><span class="d" style="font-size: 21px; font-weight: 700">What do you need from us?</span><span class="pl" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#CCF36B"></circle><path d="M15 9v12M9 15h12" stroke="#0F0F12" stroke-width="2"></path></svg></span></button>
+<div class="acc"><div><p style="margin: 0; padding: 0 56px 26px 0; color: #5B5E66; font-size: 16px; line-height: 1.65">About an hour in week one to agree who you sell to and what you offer, plus a calendar link. After that, you take the meetings.</p></div></div>
+</div>
+<div class="rv" style="border-bottom: 1px solid #D9D9D3">
+<button type="button" class="q" data-faq="6" aria-expanded="false" style="width: 100%; min-height: 76px; padding: 22px 0; background: none; border: 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; text-align: left"><span class="d" style="font-size: 21px; font-weight: 700">Can we stop anytime?</span><span class="pl" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#CCF36B"></circle><path d="M15 9v12M9 15h12" stroke="#0F0F12" stroke-width="2"></path></svg></span></button>
+<div class="acc"><div><p style="margin: 0; padding: 0 56px 26px 0; color: #5B5E66; font-size: 16px; line-height: 1.65">Yes. It's month-to-month with 7 days' notice.</p></div></div>
+</div>
+</div>
+</div>
+</section>
 
-<!-- RESOURCES -->
-<section class="section" id="resources"><div class="container">
-  <div class="section-head">
-    <div class="eyebrow">// Writing</div>
-    <h2>Resources on cold outbound</h2>
-    <p>What's working in cold email right now - free to read.</p>
-  </div>
-  <div class="res-grid">
-    <a class="res-card" href="https://docs.google.com/document/d/13rgzvg2WH0uWaL0htilEiPcSSk1ShGouup012hr6KjM" target="_blank"><div class="res-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div><h3>The full whitepaper on cold outbound in 2026</h3><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-    <a class="res-card" href="https://gamma.app/docs/10-Cold-Email-Frameworks-That-Get-Meetings-fhc6dgr5z7arupj" target="_blank"><div class="res-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div><h3>10 cold email frameworks that get meetings</h3><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-    <a class="res-card" href="https://gamma.app/docs/10-Quick-Wins-In-Cold-Email-That-You-Can-Implement-Today-djsx8yv2zn2bthl" target="_blank"><div class="res-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></div><h3>10 quick wins you can implement today</h3><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-    <a class="res-card" href="https://gamma.app/docs/The-10-Mistakes-To-Avoid-When-Sending-Cold-Emails-v40bjc483m9nli8" target="_blank"><div class="res-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><h3>10 mistakes to avoid when sending cold emails</h3><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span></a>
-  </div>
-</div></section>
-
-<!-- BOOKING -->
-<section class="section" id="call"><div class="container">
-  <div class="booking">
-    <div class="booking-grid">
-      <div class="booking-info">
-        <h2>Let's see if it's a fit</h2>
-        <p>Book a 15-minute call. We'll look at your market and your offer, and I'll tell you straight whether outbound makes sense for you - and how I'd approach it.</p>
-        <ul class="ck">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Brief no pressure introductory call</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Understanding whether cold email would work for you</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>The option to start with a 60-day pilot</li>
-        </ul>
-        <a href="https://calendly.com/outboundapex/15min" target="_blank" class="btn btn-primary">Open the calendar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <div class="booking-cal">
-        <iframe src="https://calendly.com/outboundapex/15min" frameborder="0" scrolling="yes" allowtransparency="true" title="Book a call"></iframe>
-      </div>
-    </div>
-  </div>
-</div></section>
+<!-- BOOK -->
+<section id="book" class="sec dk" style="background: #0F0F12; color: #fff">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 48px">
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px">
+<span class="eb">Book a call</span>
+<h2 class="d h2">Book a 30-minute call and we'll see <span class="hl">if this works for you.</span></h2>
+</div>
+<div style="display: flex; gap: 56px; flex-wrap: wrap; align-items: flex-start">
+<div class="rv" style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #D6D8DE">A 30-minute video call. Here's exactly how it runs.</p>
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid #2E3038"><div style="display: flex; gap: 18px; padding: 18px 0; border-top: 1px solid #2E3038"><span class="d" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #CCF36B; color: #0F0F12; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">1</span><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 600; font-size: 17px">You walk us through your offer</div><div style="font-size: 15px; line-height: 1.6; color: #C9CCD3">Who you sell to, your average deal size, and what you've tried for new business so far.</div></div></div><div style="display: flex; gap: 18px; padding: 18px 0; border-top: 1px solid #2E3038"><span class="d" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #CCF36B; color: #0F0F12; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">2</span><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 600; font-size: 17px">We size your market on the call</div><div style="font-size: 15px; line-height: 1.6; color: #C9CCD3">We count how many companies fit who you sell to and how many decision-makers we can reach there. Real counts, not guesses.</div></div></div><div style="display: flex; gap: 18px; padding: 18px 0; border-top: 1px solid #2E3038"><span class="d" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #CCF36B; color: #0F0F12; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">3</span><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 600; font-size: 17px">We run the numbers together</div><div style="font-size: 15px; line-height: 1.6; color: #C9CCD3">From your deal size and close rate, we work out what a qualified meeting is worth to you and whether our model pays off.</div></div></div><div style="display: flex; gap: 18px; padding: 18px 0; border-top: 1px solid #2E3038"><span class="d" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #CCF36B; color: #0F0F12; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center">4</span><div style="display: flex; flex-direction: column; gap: 4px"><div style="font-weight: 600; font-size: 17px">You leave with a campaign outline</div><div style="font-size: 15px; line-height: 1.6; color: #C9CCD3">The groups we'd go after, what we'd write to each, and a realistic meeting estimate. Yours to keep, whether we work together or not.</div></div></div></div>
+<p style="margin: 0; color: #A7AAB2; font-size: 15px">Prefer email? <a href="mailto:mark@outboundapex.com" style="color: #fff">mark@outboundapex.com</a></p>
+</div>
+<div class="rv" style="flex: 999 1 560px; min-width: 0; min-height: 680px; background: #17181D; border: 1px solid #2E3038; border-radius: 20px; overflow: hidden; box-sizing: border-box">
+<div id="cal-inline" style="width: 100%; min-height: 680px; overflow: auto"></div>
+<noscript><p style="padding: 32px; text-align: center"><a href="https://cal.com/outboundapex/15min" style="color: #CCF36B">Open the booking calendar</a></p></noscript>
+</div>
+</div>
+</div>
+</section>
 
 <!-- FOOTER -->
-<footer class="footer"><div class="container">
-  <div class="footer-inner">
-    <div class="footer-brand">
-      <div class="fb-name">OutboundApex</div>
-      <p>Performance-based cold outbound for European B2B companies. One operator, paid for results.</p>
-    </div>
-    <div class="footer-links">
-      <div class="footer-col"><h5>Site</h5><a href="#results">Results</a><a href="#cases">Case studies</a><a href="#services">What I do</a><a href="#offer">The offer</a></div>
-      <div class="footer-col"><h5>More</h5><a href="https://docs.google.com/document/d/13rgzvg2WH0uWaL0htilEiPcSSk1ShGouup012hr6KjM" target="_blank">Whitepaper</a><a href="#resources">Resources</a><a href="#faq">FAQ</a></div>
-      <div class="footer-col"><h5>Reach me</h5><a href="https://www.linkedin.com/in/markasurbonavicius/" target="_blank">LinkedIn</a><a href="#call">Book a call</a><a>Vilnius, Lithuania</a></div>
-    </div>
-  </div>
-  <div class="footer-bottom">© 2026 OutboundApex - all rights reserved.</div>
-</div></footer>
+<footer style="background: #0F0F12; color: #A7AAB2; border-top: 1px solid #2E3038">
+<div class="wrap" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; min-height: 84px; font-size: 14px">
+<span class="d" style="color: #fff; font-size: 20px; font-weight: 800">Apex</span>
+<span>© 2026 · Vilnius, Lithuania</span>
+<div style="display: flex; gap: 24px"><a href="mailto:mark@outboundapex.com" style="color: #A7AAB2">mark@outboundapex.com</a><a href="/privacy" style="color: #A7AAB2">Privacy</a></div>
+</div>
+</footer>
 
+<a href="#book" class="mcta">Book a 30-min call</a>
+</div>
 <script>
-var sliders={
-  epd:{el:'s-epd',min:50,max:1000},
-  dur:{el:'s-dur',min:14,max:90},
-  sc:{el:'s-sc',min:1,max:24},
-  dv:{el:'s-dv',min:500,max:10000},
-  rr:{el:'s-rr',min:.5,max:8},
-  pr:{el:'s-pr',min:10,max:70},
-  br:{el:'s-br',min:20,max:80},
-  sr:{el:'s-sr',min:40,max:95},
-  cr:{el:'s-cr',min:10,max:50}
-};
-function getVal(id){return parseFloat(document.getElementById(id).value)}
-function fmt(n){return n.toLocaleString()}
-function wkLabel(w){return w===1?'week':'weeks'}
-function updateFill(key){
-  var s=sliders[key],val=getVal(s.el),pct=((val-s.min)/(s.max-s.min))*100;
-  document.getElementById('f-'+key).style.width=pct+'%';
-}
-function buildFunnel(steps){
-  var c=document.getElementById('funnel-flow');
-  c.innerHTML='';
-  steps.forEach(function(step,i){
-    var d=document.createElement('div');
-    d.className='funnel-step';
-    var h='<div class="funnel-box"><span class="f-val">'+step.value+'</span><span class="f-label">'+step.label+'</span></div>';
-    if(i<steps.length-1)h+='<svg width="20" height="12" viewBox="0 0 20 12" style="flex-shrink:0;margin:0 2px"><path d="M2 6h14M12 2l4 4-4 4" stroke="#8fa0a5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    d.innerHTML=h;
-    c.appendChild(d);
+document.querySelectorAll('[data-faq]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var open = b.classList.contains('qo');
+    document.querySelectorAll('[data-faq]').forEach(function (o) {
+      o.classList.remove('qo'); o.setAttribute('aria-expanded', 'false');
+      o.nextElementSibling.classList.remove('open');
+    });
+    if (!open) { b.classList.add('qo'); b.setAttribute('aria-expanded', 'true'); b.nextElementSibling.classList.add('open'); }
   });
-}
-function calculate(){
-  var cpd=getVal('s-epd');
-  var dur=getVal('s-dur');
-  var scw=getVal('s-sc');
-  var dv=getVal('s-dv');
-  var rr=getVal('s-rr');
-  var pr=getVal('s-pr');
-  var br=getVal('s-br');
-  var sr=getVal('s-sr');
-  var cr=getVal('s-cr');
-
-  var scd=scw*7;
-  var totalContacts=cpd*dur;
-  var totalReplies=Math.round(totalContacts*(rr/100));
-  var positiveReplies=Math.round(totalReplies*(pr/100));
-  var booked=Math.round(positiveReplies*(br/100));
-  var showed=Math.round(booked*(sr/100));
-  var closableDays=Math.max(0,dur-scd);
-  var closableRatio=dur>0?closableDays/dur:0;
-  var closableCalls=Math.round(showed*closableRatio);
-  var closed=Math.round(closableCalls*(cr/100));
-  var revenue=closed*dv;
-  var inPipeline=showed-closableCalls;
-  var wl=wkLabel(scw);
-
-  document.getElementById('v-epd').textContent=fmt(cpd);
-  document.getElementById('v-dur').textContent=dur+' days';
-  document.getElementById('v-sc').textContent=scw+' '+wl;
-  document.getElementById('v-dv').textContent='€'+fmt(dv);
-  document.getElementById('v-rr').textContent=(Math.round(rr*10)/10).toFixed(1)+'%';
-  document.getElementById('v-pr').textContent=pr+'%';
-  document.getElementById('v-br').textContent=br+'%';
-  document.getElementById('v-sr').textContent=sr+'%';
-  document.getElementById('v-cr').textContent=cr+'%';
-  Object.keys(sliders).forEach(updateFill);
-
-  document.getElementById('out-closed').textContent=closed;
-  document.getElementById('out-sub').textContent='Within '+dur+' days (with '+scw+'-'+wl+' sales cycle)';
-  document.getElementById('out-rev').textContent='€'+fmt(revenue);
-  document.getElementById('out-sent').textContent=fmt(totalContacts);
-
-  var pb=document.getElementById('pipeline-banner');
-  if(inPipeline>0&&scd<dur){
-    pb.style.display='flex';
-    document.getElementById('pipeline-text').innerHTML='<strong>'+inPipeline+'</strong> calls are still within their '+scw+'-'+wl+' sales cycle and will close after the campaign window.';
-  }else{pb.style.display='none';}
-
-  var wb=document.getElementById('warning-banner');
-  if(scd>=dur){
-    wb.style.display='flex';
-    document.getElementById('warning-text').innerHTML='Your sales cycle ('+scw+' '+wl+') is longer than the campaign ('+dur+' days). No deals close within the window, but you will build a pipeline of <strong>'+showed+'</strong> active conversations that close afterwards.';
-  }else{wb.style.display='none';}
-
-  buildFunnel([
-    {label:'Contacts',value:fmt(totalContacts)},
-    {label:'Replies',value:fmt(totalReplies)},
-    {label:'Interested',value:fmt(positiveReplies)},
-    {label:'Booked',value:fmt(booked)},
-    {label:'Showed',value:fmt(showed)},
-    {label:'Signed',value:fmt(closed)}
-  ]);
-
-  document.getElementById('summary-text').innerHTML='Reaching <strong>'+fmt(cpd)+'</strong> new contacts/day over <strong>'+dur+'</strong> days generates <strong>'+fmt(positiveReplies)+'</strong> interested replies and <strong>'+fmt(showed)+'</strong> sales calls. With a <strong>'+scw+'-'+wl+'</strong> sales cycle, <strong>'+closed+'</strong> client'+(closed!==1?'s':'')+' close within the campaign, worth <strong>€'+fmt(revenue)+'/mo</strong> in recurring revenue.';
-}
-
-document.addEventListener('DOMContentLoaded',function(){
-  Object.keys(sliders).forEach(function(key){
-    var el=document.getElementById(sliders[key].el);
-    if(el){el.addEventListener('input',calculate);}
-  });
-  calculate();
 });
+(function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal; var ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }; var namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "discovery", { origin: "https://cal.com" });
+Cal.ns.discovery("inline", { elementOrSelector: "#cal-inline", calLink: "outboundapex/15min", config: { layout: "month_view", theme: "dark" } });
+Cal.ns.discovery("ui", { theme: "dark", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: { dark: { "cal-brand": "#CCF36B" } } });
 </script>
 </body>
 </html>
